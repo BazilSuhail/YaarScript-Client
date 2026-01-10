@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -16,7 +16,7 @@ const HomeFooter = () => {
     {
       icon: <RiUser3Line className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8" />,
       label: "Bazil Suhail",
-      href: "https://bazilsuhail.netlify.app",
+      href: "https://bazilsuhail.dev",
       description: "Creator",
     },
     {
@@ -138,8 +138,8 @@ const HomeFooter = () => {
               className={`${poppins.className} text-xs text-slate-300`}
               style={{ fontWeight: 400 }}
             >
-              © {new Date().getFullYear()} YaarScript. Built with{" "}
-              <span className="text-sky-400">♥</span> by Bazil Suhail
+              Â© {new Date().getFullYear()} YaarScript. Built with{" "}
+              <span className="text-sky-400">â™¥</span> by Bazil Suhail
             </p>
           </div>
         </div>

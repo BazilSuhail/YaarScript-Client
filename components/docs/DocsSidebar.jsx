@@ -4,64 +4,20 @@ import React, { useState } from "react";
 import { RiCloseLine, RiMenuLine, RiArrowRightSLine, RiBookOpenLine, RiHome4Line, RiPlayCircleLine } from "react-icons/ri";
 import { motion, AnimatePresence } from "motion/react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import docsData from "@/data/docs.json";
 
-const DocsSidebar = ({ activeSection, setActiveSection }) => {
+const navItems = docsData.categories.map((cat) => ({
+    category: cat.label,
+    items: cat.items.map((slug) => ({
+        id: slug,
+        label: docsData.pages[slug].navLabel,
+    })),
+}));
+
+const DocsSidebar = () => {
     const [isOpen, setIsOpen] = useState(false);
-
-    const navItems = [
-        {
-            category: "Getting Started",
-            items: [
-                { id: "getting-started", label: "Introduction" },
-                { id: "installation", label: "Installation" },
-                { id: "quick-start", label: "Quick Start" },
-            ]
-        },
-        {
-            category: "Reference",
-            items: [
-                { id: "keywords", label: "Keyword Reference" },
-                { id: "standard-library", label: "Standard Library" },
-                { id: "syntax", label: "Syntax Guide" },
-                { id: "examples", label: "Code Examples" },
-                { id: "snippets", label: "Code Snippets" },
-            ]
-        },
-        {
-            category: "Basics",
-            items: [
-                { id: "variables", label: "Variables & Types" },
-                { id: "operators", label: "Operators" },
-                { id: "functions", label: "Functions" },
-            ]
-        },
-        {
-            category: "Control Flow",
-            items: [
-                { id: "if-else", label: "If/Else (agar/warna)" },
-                { id: "for-loop", label: "For Loop (dohrao)" },
-                { id: "while-loop", label: "While Loop (jabtak)" },
-                { id: "do-while", label: "Do-While (karo-jabtak)" },
-                { id: "switch", label: "Switch (intekhab)" },
-            ]
-        },
-        {
-            category: "Advanced",
-            items: [
-                { id: "enums", label: "Enums (qism)" },
-                { id: "constants", label: "Constants (pakka)" },
-                { id: "scope", label: "Scope & Globals" },
-            ]
-        }
-        ,
-        {
-            category: "Snippets & Examples",
-            items: [
-                { id: "snippets", label: "Snippets" },
-                { id: "examples", label: "Examples" },
-            ]
-        }
-    ];
+    const pathname = usePathname();
 
     const SidebarContent = () => (
         <>
@@ -113,14 +69,14 @@ const DocsSidebar = ({ activeSection, setActiveSection }) => {
                         </div>
                         <ul className="space-y-1">
                             {section.items.map((item) => {
-                                const isActive = activeSection === item.id;
+                                const href = `/docs/${item.id}`;
+                                const isActive = pathname === href;
                                 return (
                                     <li key={item.id}>
-                                        <button
-                                            onClick={() => {
-                                                setActiveSection(item.id);
-                                                setIsOpen(false);
-                                            }}
+                                        <Link
+                                            href={href}
+                                            onClick={() => setIsOpen(false)}
+                                            aria-current={isActive ? "page" : undefined}
                                             className={`
                                                 w-full text-left px-4 py-3 rounded-xl text-sm font-semibold
                                                 transition-all duration-200 flex items-center justify-between group
@@ -158,7 +114,7 @@ const DocsSidebar = ({ activeSection, setActiveSection }) => {
                                                     <RiArrowRightSLine className="w-5 h-5" />
                                                 </div>
                                             )}
-                                        </button>
+                                        </Link>
                                     </li>
                                 );
                             })}

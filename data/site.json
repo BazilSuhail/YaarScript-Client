@@ -1,0 +1,32 @@
+{
+  "name": "YaarScript",
+  "url": "https://yaarscript.bazilsuhail.dev",
+  "description": "A modern programming language that brings Urdu slang to software development, built with Rust and compiled to WebAssembly.",
+  "logo": "/yaar-script.webp",
+  "locale": "en",
+  "language": "en",
+  "author": {
+    "name": "Bazil Suhail",
+    "url": "https://bazilsuhail.dev"
+  },
+  "sameAs": [
+    "https://github.com/BazilSuhail/YaarScript",
+    "https://github.com/BazilSuhail/YaarScript-Client"
+  ],
+  "application": {
+    "name": "YaarScript",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "browserRequirements": "Requires JavaScript and WebAssembly support",
+    "isAccessibleForFree": true,
+    "offers": {
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  },
+  "defaultOgImage": {
+    "url": "/yaar-script.webp",
+    "width": 1200,
+    "height": 630
+  }
+}

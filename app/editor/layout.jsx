@@ -1,3 +1,6 @@
+import site from "@/data/site.json";
+import { buildEditorJsonLd } from "@/lib/seo";
+
 export const metadata = {
     title: "Online Editor",
     description: "Write, compile, and run YaarScript code directly in your browser with the WebAssembly playground.",
@@ -8,41 +11,55 @@ export const metadata = {
         "browser WebAssembly compiler",
         "write YaarScript online",
     ],
+    authors: [{ name: site.author.name, url: site.author.url }],
+    creator: site.author.name,
+    publisher: site.name,
+    category: "DeveloperApplication",
     alternates: {
         canonical: "/editor",
+    },
+    robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+            index: true,
+            follow: true,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+            "max-video-preview": -1,
+        },
     },
     openGraph: {
         title: "YaarScript Online Editor",
         description: "Write, compile, and run YaarScript code directly in your browser.",
         url: "/editor",
-        siteName: "YaarScript",
-        images: [{ url: "/yaar-script.webp", width: 1200, height: 630, alt: "YaarScript online editor" }],
+        siteName: site.name,
+        locale: "en_US",
+        images: [
+            {
+                url: site.defaultOgImage.url,
+                width: site.defaultOgImage.width,
+                height: site.defaultOgImage.height,
+                alt: "YaarScript online editor",
+            },
+        ],
         type: "website",
     },
     twitter: {
         card: "summary_large_image",
         title: "YaarScript Online Editor",
         description: "Write, compile, and run YaarScript code directly in your browser.",
-        images: ["/yaar-script.webp"],
+        images: [site.defaultOgImage.url],
     },
-};
-
-const editorJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "YaarScript Online Editor",
-    "url": "https://yaarscript.netlify.app/editor",
-    "description": "Write, compile, and run YaarScript code directly in your browser with WebAssembly.",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Any",
-    "browserRequirements": "Requires JavaScript and WebAssembly support",
-    "isPartOf": { "@type": "WebSite", "name": "YaarScript", "url": "https://yaarscript.netlify.app" },
 };
 
 export default function EditorLayout({ children }) {
     return (
         <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(editorJsonLd) }} />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(buildEditorJsonLd()) }}
+            />
             {children}
         </>
     );

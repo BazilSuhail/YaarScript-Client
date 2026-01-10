@@ -1,4 +1,4 @@
-// app/robots.js
+﻿// app/robots.js
 export default function robots() {
     return {
         rules: [
@@ -8,6 +8,6 @@ export default function robots() {
                 disallow: ['/api/'], // But don't index internal API routes (if any)
             },
         ],
-        sitemap: 'https://yaarscript.netlify.app/sitemap.xml',
+        sitemap: 'https://yaarscript.bazilsuhail.dev/sitemap.xml',
     }
 }

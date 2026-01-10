@@ -2,6 +2,8 @@ import { Geist, Geist_Mono, Outfit, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import site from "@/data/site.json";
+import { buildSiteJsonLd } from "@/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,7 +33,7 @@ export const metadata = {
     template: "%s | YaarScript"
   },
   description: "A modern, professional programming language that brings the warmth of Urdu to software development. Built with Rust and WebAssembly.",
-  metadataBase: new URL("https://yaarscript.netlify.app"),
+  metadataBase: new URL(site.url),
   applicationName: "YaarScript",
   category: "technology",
   creator: "Bazil Suhail",
@@ -50,7 +52,7 @@ export const metadata = {
   openGraph: {
     title: "YaarScript | Coding in Urdu",
     description: "Experience the fusion of cultural heritage and modern tech. YaarScript is a high-performance language compiled to WebAssembly.",
-    url: "https://yaarscript.netlify.app",
+    url: site.url,
     siteName: "YaarScript",
     images: [{ url: "/yaar-script.webp", width: 1200, height: 630 }],
     locale: "en_US",
@@ -65,33 +67,9 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "YaarScript",
-    "url": "https://yaarscript.netlify.app",
-    "hasPart": [
-      {
-        "@type": "WebPage",
-        "@id": "https://yaarscript.netlify.app/docs",
-        "name": "Documentation",
-        "description": "Learn YaarScript syntax and features"
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://yaarscript.netlify.app/editor",
-        "name": "Playground",
-        "description": "Write and run YaarScript code online"
-      }
-    ],
-    "softwareApplication": {
-      "@type": "SoftwareApplication",
-      "name": "YaarScript",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Web",
-      "description": "A Rust and WebAssembly-powered Urdu-slang programming language."
-    }
-  };
+  const jsonLd = buildSiteJsonLd();
+
+  // <meta name="google-site-verification" content="yw2lbThbcjn36B3nLMMWy7CUBQxk4GblW0fgZgex-oE" />
 
   return (
     <html
@@ -100,7 +78,7 @@ export default function RootLayout({ children }) {
       className={`${outfit.variable} ${jetbrainsMono.variable}`}
     >
       <head>
-        <meta name="google-site-verification" content="yw2lbThbcjn36B3nLMMWy7CUBQxk4GblW0fgZgex-oE" />
+      <meta name="google-site-verification" content="eJPrapFEebf96_ItrVn3qgIERx39hnq9hs3cE0HVbaQ" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

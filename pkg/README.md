@@ -1,10 +1,10 @@
-<div align="center">
+﻿<div align="center">
   <img src="https://raw.githubusercontent.com/Lord-Entity/Bazil-Suhail-Repos/main/YaarScript/yaarscript-github-readme.webp" alt="YaarScript Pro Banner" width="800">
 </div>
 
 <div align="center">
 
-[![Online Playground](https://img.shields.io/badge/Playground-YaarScript-blue?style=for-the-badge&logo=javascript)](https://yaarscript.netlify.app/)
+[![Online Playground](https://img.shields.io/badge/Playground-YaarScript-blue?style=for-the-badge&logo=javascript)](https://yaarscript.bazilsuhail.dev/)
 [![Rust](https://img.shields.io/badge/Rust-2024_Edition-orange?style=for-the-badge&logo=rust)](https://rustup.rs/)
 [![Architecture](https://img.shields.io/badge/Architecture-Middle_End-brightgreen?style=for-the-badge)](#)
 [![Status](https://img.shields.io/badge/Status-Optimized-purple?style=for-the-badge)](#)
@@ -59,14 +59,14 @@ The project code is organized to reflect the modular nature of a modern compiler
 | Module / File | Description & Purpose |
 | :--- | :--- |
 | **`lexer/`** | The front-end scanner. Uses Maximal-Munch logic to tokenize UTF-8 text into language primitives. |
-| 📁 **`parser/`** | The Syntax Engine. Uses a mix of Recursive Descent (control flow) and Pratt Parsing (expressions). |
-| 📁 **`core/`** | Fundamental data structures, including the AST (Abstract Syntax Tree) nodes and `Token` enums. |
-| 📁 **`semantics/`** | The Middle-End validators. Contains `scope.rs` (Symbol Table) and `type_checker.rs` (Zero-Coercion logic). |
-| 📁 **`ir_pipeline/`** | The Optimizer. Contains `tac.rs` (Three-Address Code Generation) and `tac_optimizer.rs` (Fixed-Point Convergence loop). |
-| 📁 **`codegen/`** | The Execution Engine Runtime. Interprets the generated TAC instructions and handles system intrinsics. |
-| 📄 **`error.rs`** | Centralized, formatted, compiler-wide error reporting structures. |
-| 📄 **`main.rs`** | The CLI entry point that orchestrates the file reading and the pipeline sequence. |
-| 📄 **`lib.rs`** | Public module exports. |
+| ðŸ“ **`parser/`** | The Syntax Engine. Uses a mix of Recursive Descent (control flow) and Pratt Parsing (expressions). |
+| ðŸ“ **`core/`** | Fundamental data structures, including the AST (Abstract Syntax Tree) nodes and `Token` enums. |
+| ðŸ“ **`semantics/`** | The Middle-End validators. Contains `scope.rs` (Symbol Table) and `type_checker.rs` (Zero-Coercion logic). |
+| ðŸ“ **`ir_pipeline/`** | The Optimizer. Contains `tac.rs` (Three-Address Code Generation) and `tac_optimizer.rs` (Fixed-Point Convergence loop). |
+| ðŸ“ **`codegen/`** | The Execution Engine Runtime. Interprets the generated TAC instructions and handles system intrinsics. |
+| ðŸ“„ **`error.rs`** | Centralized, formatted, compiler-wide error reporting structures. |
+| ðŸ“„ **`main.rs`** | The CLI entry point that orchestrates the file reading and the pipeline sequence. |
+| ðŸ“„ **`lib.rs`** | Public module exports. |
 
 ---
 
@@ -91,7 +91,7 @@ graph TD
     Exec --> Output[Program Output<br/>Console & Volatile IO]:::data
 ```
 
-The transformation process begins with **Lexical Analysis**, which uses a greedy Maximal-Munch algorithm to map raw source text (including Urdu slang) into prioritized compiler primitives. This token stream is processed by the **Parser** via a Hybrid Model, combining Recursive Descent with Pratt Parsing’s Nud/Led dispatch, to build a structured **Abstract Syntax Tree (AST)**. 
+The transformation process begins with **Lexical Analysis**, which uses a greedy Maximal-Munch algorithm to map raw source text (including Urdu slang) into prioritized compiler primitives. This token stream is processed by the **Parser** via a Hybrid Model, combining Recursive Descent with Pratt Parsingâ€™s Nud/Led dispatch, to build a structured **Abstract Syntax Tree (AST)**. 
 
 During **Semantic Analysis**, the **Scope Analyzer** performs Two-Pass Symbol Collection using a LIFO stack to enforce lexical scoping, while the **Type Checker** applies a strict Zero-Coercion Policy to ensure binary compatibility across the tree. The validated AST is then lowered by the **TAC Generator** into **Three-Address Code (TAC)** in Standard Quadruple Form. Finally, the **IR Optimizer** achieves efficiency through a Fixed-Point Convergence Model, applying constant folding and Mark-and-Sweep dead code elimination.
 
@@ -156,7 +156,7 @@ The parser natively incorporates the **Power Operator** with high precedence.
 
 ## Code Examples
 
-### ✅ Correct Code Snippet (from `tests/type/valid.yaar`)
+### âœ… Correct Code Snippet (from `tests/type/valid.yaar`)
 
 ```rust
 yaar {
@@ -185,7 +185,7 @@ yaar {
 Computed successfully! 100
 ```
 
-### ❌ Incorrect Code Snippet (from `tests/type/error.yaar`)
+### âŒ Incorrect Code Snippet (from `tests/type/error.yaar`)
 
 Shows strict type safety catching errors before execution.
 

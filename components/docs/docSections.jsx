@@ -1,12 +1,6 @@
-"use client";
-
 import React from "react";
-import { motion, AnimatePresence } from "motion/react";
 import CodeBlock from "./CodeBlock";
-import DocSection from "./DocSection";
-
-const DocsContent = ({ activeSection }) => {
-    const sections = {
+    export const docSections = {
         "getting-started": {
             title: "Getting Started with YaarScript",
             description: "Welcome to YaarScript - an industrial-grade compiler with Urdu-inspired syntax that makes programming accessible and intuitive.",
@@ -1210,22 +1204,3 @@ yaar {
             )
         }
     };
-
-    const section = sections[activeSection] || sections["getting-started"];
-
-    return (
-        <AnimatePresence mode="wait">
-            <motion.div
-                key={activeSection}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.3, ease: "easeInOut" }}
-            >
-                <DocSection {...section} />
-            </motion.div>
-        </AnimatePresence>
-    );
-};
-
-export default DocsContent;

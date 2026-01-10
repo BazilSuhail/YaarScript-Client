@@ -1,0 +1,582 @@
+{
+  "baseUrl": "https://yaarscript.bazilsuhail.dev",
+  "docsPath": "/docs",
+  "defaultSlug": "getting-started",
+  "updatedAt": "2026-12-12",
+  "categories": [
+    {
+      "id": "getting-started",
+      "label": "Getting Started",
+      "items": [
+        "getting-started",
+        "installation",
+        "quick-start"
+      ]
+    },
+    {
+      "id": "reference",
+      "label": "Reference",
+      "items": [
+        "keywords",
+        "standard-library",
+        "syntax",
+        "examples",
+        "snippets"
+      ]
+    },
+    {
+      "id": "basics",
+      "label": "Basics",
+      "items": [
+        "variables",
+        "operators",
+        "functions"
+      ]
+    },
+    {
+      "id": "control-flow",
+      "label": "Control Flow",
+      "items": [
+        "if-else",
+        "for-loop",
+        "while-loop",
+        "do-while",
+        "switch"
+      ]
+    },
+    {
+      "id": "advanced",
+      "label": "Advanced",
+      "items": [
+        "enums",
+        "constants",
+        "scope"
+      ]
+    }
+  ],
+  "pages": {
+    "getting-started": {
+      "navLabel": "Introduction",
+      "category": "Getting Started",
+      "title": "Getting Started with YaarScript",
+      "metaTitle": "Getting Started with YaarScript â€“ Urdu Programming Language",
+      "description": "Learn YaarScript, the Urdu-inspired programming language built in Rust and compiled to WebAssembly. Explore its compiler architecture, language features, and who it is designed for.",
+      "keywords": [
+        "YaarScript getting started",
+        "Urdu programming language",
+        "learn YaarScript",
+        "Rust WebAssembly language",
+        "YaarScript compiler"
+      ],
+      "priority": 0.9,
+      "categoryId": "getting-started",
+      "difficulty": "Beginner",
+      "publishedAt": "2026-12-12",
+      "updatedAt": "2026-12-12",
+      "ogAlt": "Getting Started with YaarScript â€“ YaarScript Getting Started documentation",
+      "prerequisites": [],
+      "related": [
+        "keywords",
+        "variables",
+        "if-else"
+      ]
+    },
+    "installation": {
+      "navLabel": "Installation",
+      "category": "Getting Started",
+      "title": "Installation & Setup",
+      "metaTitle": "Install YaarScript â€“ CLI, Rust & WebAssembly Setup Guide",
+      "description": "Install YaarScript locally using Rust and WebAssembly, or run code instantly in the browser playground. Step-by-step setup for Windows, macOS, and Linux.",
+      "keywords": [
+        "install YaarScript",
+        "YaarScript setup",
+        "Rust WebAssembly install",
+        "YaarScript playground",
+        "Urdu language compiler install"
+      ],
+      "priority": 0.8,
+      "categoryId": "getting-started",
+      "difficulty": "Beginner",
+      "publishedAt": "2026-12-12",
+      "updatedAt": "2026-12-12",
+      "ogAlt": "Installation & Setup â€“ YaarScript Getting Started documentation",
+      "prerequisites": [
+        "getting-started"
+      ],
+      "related": [
+        "keywords",
+        "variables",
+        "if-else"
+      ]
+    },
+    "quick-start": {
+      "navLabel": "Quick Start",
+      "category": "Getting Started",
+      "title": "Quick Start Guide",
+      "metaTitle": "YaarScript Quick Start â€“ Write Your First Urdu Program",
+      "description": "Write and run your first YaarScript program in minutes. Learn variables, output with bolo, and the yaar block with a complete beginner-friendly example.",
+      "keywords": [
+        "YaarScript quick start",
+        "first YaarScript program",
+        "bolo function",
+        "yaar block",
+        "Urdu hello world"
+      ],
+      "priority": 0.8,
+      "categoryId": "getting-started",
+      "difficulty": "Beginner",
+      "publishedAt": "2026-12-12",
+      "updatedAt": "2026-12-12",
+      "ogAlt": "Quick Start Guide â€“ YaarScript Getting Started documentation",
+      "prerequisites": [
+        "getting-started",
+        "installation"
+      ],
+      "related": [
+        "keywords",
+        "variables",
+        "if-else"
+      ]
+    },
+    "keywords": {
+      "navLabel": "Keyword Reference",
+      "category": "Reference",
+      "title": "Keyword Reference",
+      "metaTitle": "YaarScript Keywords â€“ Urdu & English Reference",
+      "description": "Complete reference of YaarScript keywords such as agar, warna, dohrao, jabtak, bolo, and lafz, with their English equivalents and usage examples.",
+      "keywords": [
+        "YaarScript keywords",
+        "agar warna",
+        "dohrao loop",
+        "jabtak keyword",
+        "Urdu coding keywords",
+        "YaarScript reserved words"
+      ],
+      "priority": 0.85,
+      "categoryId": "reference",
+      "difficulty": "Intermediate",
+      "publishedAt": "2026-12-12",
+      "updatedAt": "2026-12-12",
+      "ogAlt": "Keyword Reference â€“ YaarScript Reference documentation",
+      "prerequisites": [],
+      "related": [
+        "quick-start",
+        "functions",
+        "enums"
+      ]
+    },
+    "standard-library": {
+      "navLabel": "Standard Library",
+      "category": "Reference",
+      "title": "Standard Library (Intrinsics)",
+      "metaTitle": "YaarScript Standard Library â€“ Built-in Functions & Intrinsics",
+      "description": "Explore YaarScript's standard library intrinsics, including suno for input, waqt for time, and ittifaq for randomness, with clear usage examples.",
+      "keywords": [
+        "YaarScript standard library",
+        "suno input",
+        "waqt time",
+        "ittifaq random",
+        "built-in functions"
+      ],
+      "priority": 0.75,
+      "categoryId": "reference",
+      "difficulty": "Intermediate",
+      "publishedAt": "2026-12-12",
+      "updatedAt": "2026-12-12",
+      "ogAlt": "Standard Library (Intrinsics) â€“ YaarScript Reference documentation",
+      "prerequisites": [
+        "keywords"
+      ],
+      "related": [
+        "quick-start",
+        "functions",
+        "enums"
+      ]
+    },
+    "syntax": {
+      "navLabel": "Syntax Guide",
+      "category": "Reference",
+      "title": "Syntax Guide (EBNF)",
+      "metaTitle": "YaarScript Syntax Guide â€“ Grammar, Statements & Expressions",
+      "description": "Formal YaarScript syntax guide covering grammar, statements, expressions, operator precedence, and code structure for writing clean, idiomatic programs.",
+      "keywords": [
+        "YaarScript syntax",
+        "YaarScript grammar",
+        "EBNF grammar",
+        "operator precedence",
+        "language specification"
+      ],
+      "priority": 0.8,
+      "categoryId": "reference",
+      "difficulty": "Intermediate",
+      "publishedAt": "2026-12-12",
+      "updatedAt": "2026-12-12",
+      "ogAlt": "Syntax Guide (EBNF) â€“ YaarScript Reference documentation",
+      "prerequisites": [
+        "keywords",
+        "standard-library"
+      ],
+      "related": [
+        "quick-start",
+        "functions",
+        "enums"
+      ]
+    },
+    "examples": {
+      "navLabel": "Code Examples",
+      "category": "Reference",
+      "title": "Complete Examples",
+      "metaTitle": "YaarScript Code Examples â€“ Complete Programs to Learn From",
+      "description": "Browse complete YaarScript example programs demonstrating loops, conditionals, functions, and real-world logic that you can copy and run immediately.",
+      "keywords": [
+        "YaarScript examples",
+        "YaarScript sample programs",
+        "YaarScript code",
+        "learn YaarScript by example"
+      ],
+      "priority": 0.8,
+      "categoryId": "reference",
+      "difficulty": "Intermediate",
+      "publishedAt": "2026-12-12",
+      "updatedAt": "2026-12-12",
+      "ogAlt": "Complete Examples â€“ YaarScript Reference documentation",
+      "prerequisites": [
+        "standard-library",
+        "syntax"
+      ],
+      "related": [
+        "quick-start",
+        "functions",
+        "enums"
+      ]
+    },
+    "snippets": {
+      "navLabel": "Code Snippets",
+      "category": "Reference",
+      "title": "Pro Snippets & Examples",
+      "metaTitle": "YaarScript Code Snippets â€“ Ready-to-Use Patterns",
+      "description": "Handy YaarScript snippets for common programming tasks, from input handling to arithmetic and control flow, ready to drop straight into your projects.",
+      "keywords": [
+        "YaarScript snippets",
+        "code patterns",
+        "Urdu code snippets",
+        "YaarScript shortcuts"
+      ],
+      "priority": 0.75,
+      "categoryId": "reference",
+      "difficulty": "Intermediate",
+      "publishedAt": "2026-12-12",
+      "updatedAt": "2026-12-12",
+      "ogAlt": "Pro Snippets & Examples â€“ YaarScript Reference documentation",
+      "prerequisites": [
+        "syntax",
+        "examples"
+      ],
+      "related": [
+        "quick-start",
+        "functions",
+        "enums"
+      ]
+    },
+    "variables": {
+      "navLabel": "Variables & Types",
+      "category": "Basics",
+      "title": "Variables & Types",
+      "metaTitle": "YaarScript Variables & Types â€“ Declarations Explained",
+      "description": "Learn how to declare variables in YaarScript using lafz, number, and other types, with examples of type inference, assignment, and best practices.",
+      "keywords": [
+        "YaarScript variables",
+        "lafz keyword",
+        "YaarScript data types",
+        "variable declaration"
+      ],
+      "priority": 0.8,
+      "categoryId": "basics",
+      "difficulty": "Beginner",
+      "publishedAt": "2026-12-12",
+      "updatedAt": "2026-12-12",
+      "ogAlt": "Variables & Types â€“ YaarScript Basics documentation",
+      "prerequisites": [],
+      "related": [
+        "installation",
+        "examples",
+        "scope"
+      ]
+    },
+    "operators": {
+      "navLabel": "Operators",
+      "category": "Basics",
+      "title": "Operators",
+      "metaTitle": "YaarScript Operators â€“ Arithmetic, Comparison & Logical",
+      "description": "Understand YaarScript operators, including arithmetic, comparison, logical, and exponentiation operators, with precedence rules and practical examples.",
+      "keywords": [
+        "YaarScript operators",
+        "arithmetic operators",
+        "comparison operators",
+        "logical operators",
+        "exponentiation operator"
+      ],
+      "priority": 0.75,
+      "categoryId": "basics",
+      "difficulty": "Beginner",
+      "publishedAt": "2026-12-12",
+      "updatedAt": "2026-12-12",
+      "ogAlt": "Operators â€“ YaarScript Basics documentation",
+      "prerequisites": [
+        "variables"
+      ],
+      "related": [
+        "installation",
+        "examples",
+        "scope"
+      ]
+    },
+    "functions": {
+      "navLabel": "Functions",
+      "category": "Basics",
+      "title": "Functions",
+      "metaTitle": "YaarScript Functions â€“ Define, Call & Return Values",
+      "description": "Define reusable functions in YaarScript, pass parameters, and return values. Includes complete syntax and practical examples for real programs.",
+      "keywords": [
+        "YaarScript functions",
+        "function definition",
+        "parameters",
+        "return values",
+        "reusable code"
+      ],
+      "priority": 0.8,
+      "categoryId": "basics",
+      "difficulty": "Beginner",
+      "publishedAt": "2026-12-12",
+      "updatedAt": "2026-12-12",
+      "ogAlt": "Functions â€“ YaarScript Basics documentation",
+      "prerequisites": [
+        "variables",
+        "operators"
+      ],
+      "related": [
+        "installation",
+        "examples",
+        "scope"
+      ]
+    },
+    "if-else": {
+      "navLabel": "If/Else (agar/warna)",
+      "category": "Control Flow",
+      "title": "If/Else (agar/warna)",
+      "metaTitle": "YaarScript If/Else â€“ agar and warna Conditionals",
+      "description": "Control program flow in YaarScript with agar and warna. Learn conditional branching, nested conditions, and comparison expressions with examples.",
+      "keywords": [
+        "YaarScript if else",
+        "agar warna",
+        "conditionals",
+        "branching",
+        "Urdu conditional statements"
+      ],
+      "priority": 0.8,
+      "categoryId": "control-flow",
+      "difficulty": "Beginner",
+      "publishedAt": "2026-12-12",
+      "updatedAt": "2026-12-12",
+      "ogAlt": "If/Else (agar/warna) â€“ YaarScript Control Flow documentation",
+      "prerequisites": [],
+      "related": [
+        "variables",
+        "snippets",
+        "constants"
+      ]
+    },
+    "for-loop": {
+      "navLabel": "For Loop (dohrao)",
+      "category": "Control Flow",
+      "title": "For Loop (dohrao)",
+      "metaTitle": "YaarScript For Loop â€“ dohrao Iteration Guide",
+      "description": "Iterate over ranges and collections in YaarScript using the dohrao for loop. Learn the syntax, loop control, and practical examples.",
+      "keywords": [
+        "YaarScript for loop",
+        "dohrao loop",
+        "iteration",
+        "loop examples",
+        "Urdu for loop"
+      ],
+      "priority": 0.75,
+      "categoryId": "control-flow",
+      "difficulty": "Beginner",
+      "publishedAt": "2026-12-12",
+      "updatedAt": "2026-12-12",
+      "ogAlt": "For Loop (dohrao) â€“ YaarScript Control Flow documentation",
+      "prerequisites": [
+        "if-else"
+      ],
+      "related": [
+        "variables",
+        "snippets",
+        "constants"
+      ]
+    },
+    "while-loop": {
+      "navLabel": "While Loop (jabtak)",
+      "category": "Control Flow",
+      "title": "While Loop (jabtak)",
+      "metaTitle": "YaarScript While Loop â€“ jabtak Loop Tutorial",
+      "description": "Run code while a condition remains true in YaarScript with the jabtak while loop. Learn the syntax, use cases, and examples.",
+      "keywords": [
+        "YaarScript while loop",
+        "jabtak loop",
+        "conditional loop",
+        "Urdu while loop"
+      ],
+      "priority": 0.7,
+      "categoryId": "control-flow",
+      "difficulty": "Beginner",
+      "publishedAt": "2026-12-12",
+      "updatedAt": "2026-12-12",
+      "ogAlt": "While Loop (jabtak) â€“ YaarScript Control Flow documentation",
+      "prerequisites": [
+        "if-else",
+        "for-loop"
+      ],
+      "related": [
+        "variables",
+        "snippets",
+        "constants"
+      ]
+    },
+    "do-while": {
+      "navLabel": "Do-While (karo-jabtak)",
+      "category": "Control Flow",
+      "title": "Do-While Loop (karo-jabtak)",
+      "metaTitle": "YaarScript Do-While Loop â€“ karo-jabtak Explained",
+      "description": "Learn YaarScript's karo-jabtak do-while loop that executes at least once. Understand the syntax, differences from a while loop, and examples.",
+      "keywords": [
+        "YaarScript do while",
+        "karo jabtak",
+        "post-condition loop",
+        "Urdu do while loop"
+      ],
+      "priority": 0.7,
+      "categoryId": "control-flow",
+      "difficulty": "Beginner",
+      "publishedAt": "2026-12-12",
+      "updatedAt": "2026-12-12",
+      "ogAlt": "Do-While Loop (karo-jabtak) â€“ YaarScript Control Flow documentation",
+      "prerequisites": [
+        "for-loop",
+        "while-loop"
+      ],
+      "related": [
+        "variables",
+        "snippets",
+        "constants"
+      ]
+    },
+    "switch": {
+      "navLabel": "Switch (intekhab)",
+      "category": "Control Flow",
+      "title": "Switch Statement (intekhab)",
+      "metaTitle": "YaarScript Switch Statement â€“ intekhab Branching",
+      "description": "Handle multiple cases cleanly in YaarScript with the intekhab switch statement. Covers syntax, default cases, and break behaviour with examples.",
+      "keywords": [
+        "YaarScript switch",
+        "intekhab statement",
+        "multi-way branching",
+        "case statement"
+      ],
+      "priority": 0.7,
+      "categoryId": "control-flow",
+      "difficulty": "Beginner",
+      "publishedAt": "2026-12-12",
+      "updatedAt": "2026-12-12",
+      "ogAlt": "Switch Statement (intekhab) â€“ YaarScript Control Flow documentation",
+      "prerequisites": [
+        "while-loop",
+        "do-while"
+      ],
+      "related": [
+        "variables",
+        "snippets",
+        "constants"
+      ]
+    },
+    "enums": {
+      "navLabel": "Enums (qism)",
+      "category": "Advanced",
+      "title": "Enums (qism)",
+      "metaTitle": "YaarScript Enums â€“ qism Types Guide",
+      "description": "Define named sets of constants in YaarScript with qism enums. Learn declaration syntax, usage, and examples for cleaner, safer code.",
+      "keywords": [
+        "YaarScript enums",
+        "qism keyword",
+        "enumeration",
+        "named constants"
+      ],
+      "priority": 0.65,
+      "categoryId": "advanced",
+      "difficulty": "Advanced",
+      "publishedAt": "2026-12-12",
+      "updatedAt": "2026-12-12",
+      "ogAlt": "Enums (qism) â€“ YaarScript Advanced documentation",
+      "prerequisites": [],
+      "related": [
+        "keywords",
+        "functions",
+        "examples"
+      ]
+    },
+    "constants": {
+      "navLabel": "Constants (pakka)",
+      "category": "Advanced",
+      "title": "Constants (pakka)",
+      "metaTitle": "YaarScript Constants â€“ pakka Immutable Values",
+      "description": "Declare immutable values in YaarScript with the pakka keyword. Learn when to use constants and how they differ from regular variables.",
+      "keywords": [
+        "YaarScript constants",
+        "pakka keyword",
+        "immutable values",
+        "constant declaration"
+      ],
+      "priority": 0.65,
+      "categoryId": "advanced",
+      "difficulty": "Advanced",
+      "publishedAt": "2026-12-12",
+      "updatedAt": "2026-12-12",
+      "ogAlt": "Constants (pakka) â€“ YaarScript Advanced documentation",
+      "prerequisites": [
+        "enums"
+      ],
+      "related": [
+        "keywords",
+        "functions",
+        "examples"
+      ]
+    },
+    "scope": {
+      "navLabel": "Scope & Globals",
+      "category": "Advanced",
+      "title": "Scope & Globals",
+      "metaTitle": "YaarScript Scope & Globals â€“ Variable Visibility Rules",
+      "description": "Understand block scope, function scope, and global variables in YaarScript, including shadowing and visibility rules, with clear examples.",
+      "keywords": [
+        "YaarScript scope",
+        "global variables",
+        "block scope",
+        "variable shadowing"
+      ],
+      "priority": 0.65,
+      "categoryId": "advanced",
+      "difficulty": "Advanced",
+      "publishedAt": "2026-12-12",
+      "updatedAt": "2026-12-12",
+      "ogAlt": "Scope & Globals â€“ YaarScript Advanced documentation",
+      "prerequisites": [
+        "enums",
+        "constants"
+      ],
+      "related": [
+        "keywords",
+        "functions",
+        "examples"
+      ]
+    }
+  }
+}

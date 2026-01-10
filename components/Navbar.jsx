@@ -1,13 +1,30 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import { RiGithubFill, RiMenuLine, RiBook2Line, RiPlayCircleLine, RiUser3Line, RiCodeSSlashLine } from "react-icons/ri";
+import docsData from "@/data/docs.json";
+
+// Routes (and their children) where the navbar is intentionally hidden.
+// Keep this list explicit so new routes show the navbar by default.
+const HIDDEN_NAVBAR_ROUTES = ["/editor"];
+
+// Documentation routes are hidden too, but only the real, existing pages.
+// Unknown /docs/<slug> URLs render the 404 page and must keep the navbar.
+const DOC_ROUTES = new Set(
+    Object.keys(docsData.pages).map((slug) => `/docs/${slug}`)
+);
 
 const Navbar = () => {
     const pathname = usePathname();
+    const hideNavbar =
+        HIDDEN_NAVBAR_ROUTES.some(
+            (route) => pathname === route || pathname.startsWith(`${route}/`)
+        ) ||
+        pathname === "/docs" ||
+        DOC_ROUTES.has(pathname);
     const [isVisible, setIsVisible] = useState(true);
     const [lastScrollY, setLastScrollY] = useState(0);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -35,7 +52,7 @@ const Navbar = () => {
     // All hooks must stay at the top level!
     useEffect(() => {
         // Don't run scroll logic if we are on the editor page
-        if (pathname === "/editor" || pathname === "/docs") return;
+        if (hideNavbar) return;
 
         let ticking = false;
         const handleScroll = () => {
@@ -59,10 +76,10 @@ const Navbar = () => {
         window.addEventListener("scroll", handleScroll, { passive: true });
 
         return () => window.removeEventListener("scroll", handleScroll);
-    }, [lastScrollY, pathname]); // Added pathname to dependency array
+    }, [lastScrollY, pathname, hideNavbar]);
 
     // 1. Check condition here instead of an early return
-    if (pathname === "/editor" || pathname === "/docs") {
+    if (hideNavbar) {
         return null; 
     }
 
@@ -129,7 +146,7 @@ const Navbar = () => {
                             <RiGithubFill className="w-6 h-6" />
                         </Link>
                         <Link
-                            href="https://bazilsuhail.netlify.app/"
+                            href="https://bazilsuhail.dev/"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center gap-3 rounded-xl border border-sky-400/30 bg-sky-500/10 px-4 py-1.5 transition-colors hover:border-sky-300/60 hover:bg-sky-500/20"
@@ -208,7 +225,7 @@ const Navbar = () => {
                             <div className="h-px bg-slate-700/50 my-2"></div>
 
                             <Link
-                                href="https://bazilsuhail.netlify.app/"
+                                href="https://bazilsuhail.dev/"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex gap-4 rounded-xl border border-sky-400/30 bg-sky-500/10 px-6 py-3 shadow-lg shadow-sky-950/20 transition-colors hover:border-sky-300/60 hover:bg-sky-500/20"
@@ -227,7 +244,7 @@ const Navbar = () => {
 
                             {/* Footer Links Row */}
                             <div className="flex gap-2">
-                                <Link href="https://bazilsuhail.netlify.app" target="_blank" rel="noopener noreferrer" onClick={() => setIsMenuOpen(false)} className="flex flex-col items-center space-y-1 px-3 py-3 text-slate-300 hover:text-sky-300 bg-sky-600/20 hover:bg-sky-600/40 border border-sky-500/30 hover:border-sky-400/80 rounded-lg transition-all duration-300 group w-full">
+                                <Link href="https://bazilsuhail.dev" target="_blank" rel="noopener noreferrer" onClick={() => setIsMenuOpen(false)} className="flex flex-col items-center space-y-1 px-3 py-3 text-slate-300 hover:text-sky-300 bg-sky-600/20 hover:bg-sky-600/40 border border-sky-500/30 hover:border-sky-400/80 rounded-lg transition-all duration-300 group w-full">
                                     <RiUser3Line className="w-5 h-5 text-sky-400 group-hover:text-sky-300 transition-colors" />
                                     <span className="font-medium text-[10px] text-center">Creator</span>
                                 </Link>

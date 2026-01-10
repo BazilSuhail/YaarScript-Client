@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
   <img src="https://raw.githubusercontent.com/Lord-Entity/Bazil-Suhail-Repos/main/YaarScript/yaarscript-github-readme.webp" alt="YaarScript Pro Banner" width="450">
 </div>
 
@@ -26,22 +26,22 @@ This repository contains the code for client side of **YaarScript**.
 > **Explore the Core:** Check out the compiler source code at the [YaarScript Repository](https://github.com/BazilSuhail/YaarScript).
 > 
 > **Quick Links:**
-> * **Official Website:** [yaarscript.netlify.app](https://yaarscript.netlify.app)
-> * **Online Playground:** [Try YaarScript in the Browser](https://yaarscript.netlify.app/editor)
-> * **Documentation:** [Read the Docs](https://yaarscript.netlify.app/docs)
+> * **Official Website:** [yaarscript.bazilsuhail.dev](https://yaarscript.bazilsuhail.dev)
+> * **Online Playground:** [Try YaarScript in the Browser](https://yaarscript.bazilsuhail.dev/editor)
+> * **Documentation:** [Read the Docs](https://yaarscript.bazilsuhail.dev/docs)
 
 </div>
 
 ---
 
-### 🎯 Key Highlights
+### ðŸŽ¯ Key Highlights
 
-- **Urdu-Inspired Syntax** – Natural keywords like `agar`, `warna`, `dohrao`, `bolo` make coding intuitive for Urdu speakers
-- **Lightning Fast** – Entire compiler runs in the browser via WebAssembly (wasm32-unknown-unknown)
-- **Industrial-Grade** – Multi-pass compiler with fixed-point optimization, constant folding, and dead code elimination
-- **Modern IDE** – Professional web-based editor with syntax highlighting and real-time execution
-- **Strong Type System** – Strict typing with no implicit coercion for safer code
-- **Zero Installation** – Run directly in your browser with our online playground
+- **Urdu-Inspired Syntax** â€“ Natural keywords like `agar`, `warna`, `dohrao`, `bolo` make coding intuitive for Urdu speakers
+- **Lightning Fast** â€“ Entire compiler runs in the browser via WebAssembly (wasm32-unknown-unknown)
+- **Industrial-Grade** â€“ Multi-pass compiler with fixed-point optimization, constant folding, and dead code elimination
+- **Modern IDE** â€“ Professional web-based editor with syntax highlighting and real-time execution
+- **Strong Type System** â€“ Strict typing with no implicit coercion for safer code
+- **Zero Installation** â€“ Run directly in your browser with our online playground
 
 ---
 
@@ -51,23 +51,23 @@ This repository contains the code for client side of **YaarScript**.
 
 YaarScript features a sophisticated multi-pass compilation pipeline:
 
-1. **Lexical Analysis** – Tokenization with full Unicode support
-2. **Syntax Analysis** – Top-Down Operator Precedence (Pratt) Parser
-3. **Semantic Analysis** – Comprehensive scope management and type checking
-4. **IR Generation** – Three-Address Code (TAC) intermediate representation
-5. **Optimization** – Fixed-point optimization passes
-6. **Execution** – High-performance WASM virtual machine
+1. **Lexical Analysis** â€“ Tokenization with full Unicode support
+2. **Syntax Analysis** â€“ Top-Down Operator Precedence (Pratt) Parser
+3. **Semantic Analysis** â€“ Comprehensive scope management and type checking
+4. **IR Generation** â€“ Three-Address Code (TAC) intermediate representation
+5. **Optimization** â€“ Fixed-point optimization passes
+6. **Execution** â€“ High-performance WASM virtual machine
 
 ### Language Features
 
-- ✅ **Strong Type System** – `number`, `float`, `double`, `char`, `lafz` (string), `faisla` (boolean)
-- ✅ **Control Flow** – `agar/warna` (if/else), `dohrao` (for), `jabtak` (while), `karo-jabtak` (do-while)
-- ✅ **Switch Statements** – `intekhab` with `agar_ho` cases
-- ✅ **Functions** – First-class functions with return types
-- ✅ **Enumerations** – `qism` for defining custom enums
-- ✅ **Constants** – `pakka` for immutable values, `sab_ke_liye` for globals
-- ✅ **Operators** – Full arithmetic, logical, and comparison operations
-- ✅ **Loop Control** – `bas_kar` (break), `aagay_baro` (continue)
+- âœ… **Strong Type System** â€“ `number`, `float`, `double`, `char`, `lafz` (string), `faisla` (boolean)
+- âœ… **Control Flow** â€“ `agar/warna` (if/else), `dohrao` (for), `jabtak` (while), `karo-jabtak` (do-while)
+- âœ… **Switch Statements** â€“ `intekhab` with `agar_ho` cases
+- âœ… **Functions** â€“ First-class functions with return types
+- âœ… **Enumerations** â€“ `qism` for defining custom enums
+- âœ… **Constants** â€“ `pakka` for immutable values, `sab_ke_liye` for globals
+- âœ… **Operators** â€“ Full arithmetic, logical, and comparison operations
+- âœ… **Loop Control** â€“ `bas_kar` (break), `aagay_baro` (continue)
 
 ## Urdu Slang Keywords
 
@@ -120,7 +120,7 @@ The parser natively incorporates the **Power Operator** with high precedence.
 
 ## Code Examples
 
-### ✅ Correct Code Snippet
+### âœ… Correct Code Snippet
 
 ```rust
 yaar {
@@ -149,7 +149,7 @@ yaar {
 Computed successfully! 100
 ```
 
-### ❌ Incorrect Code Snippet
+### âŒ Incorrect Code Snippet
 
 Shows strict type safety catching errors before execution.
 
@@ -187,15 +187,15 @@ yaar {
 
 ---
 
-## 🚀 Getting Started
+## ðŸš€ Getting Started
 
 ### Prerequisites
 
 Before you begin, ensure you have the following installed:
 
-- **Node.js** (v18 or higher) – [Download](https://nodejs.org/)
-- **Rust** (for building compiler) – [Install via rustup](https://rustup.rs/)
-- **wasm-pack** (for WebAssembly compilation) – `cargo install wasm-pack`
+- **Node.js** (v18 or higher) â€“ [Download](https://nodejs.org/)
+- **Rust** (for building compiler) â€“ [Install via rustup](https://rustup.rs/)
+- **wasm-pack** (for WebAssembly compilation) â€“ `cargo install wasm-pack`
 
 ### Installation
 
@@ -238,25 +238,25 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to see the a
 
 ```
 YaarScript-Client/
-├── pkg/                      # WASM compiled files (from compiler)
-│   ├── compiler.js
-│   ├── compiler_bg.wasm
-│   └── ...
-├── app/
-│   ├── page.jsx             # Home page
-│   ├── editor/              # Online code editor
-│   └── docs/                # Documentation pages
-├── components/
-│   ├── home-page/           # Landing page components
-│   ├── editor/              # Editor components
-│   └── docs/                # Documentation components
-├── public/                  # Static assets
-└── package.json
+â”œâ”€â”€ pkg/                      # WASM compiled files (from compiler)
+â”‚   â”œâ”€â”€ compiler.js
+â”‚   â”œâ”€â”€ compiler_bg.wasm
+â”‚   â””â”€â”€ ...
+â”œâ”€â”€ app/
+â”‚   â”œâ”€â”€ page.jsx             # Home page
+â”‚   â”œâ”€â”€ editor/              # Online code editor
+â”‚   â””â”€â”€ docs/                # Documentation pages
+â”œâ”€â”€ components/
+â”‚   â”œâ”€â”€ home-page/           # Landing page components
+â”‚   â”œâ”€â”€ editor/              # Editor components
+â”‚   â””â”€â”€ docs/                # Documentation components
+â”œâ”€â”€ public/                  # Static assets
+â””â”€â”€ package.json
 ```
 
 ---
 
-## 📝 Quick Examples
+## ðŸ“ Quick Examples
 
 ### Hello World
 
@@ -361,16 +361,16 @@ We welcome contributions from the community! Here's how you can help:
 
 ### Areas for Contribution
 
-- 🐛 Bug fixes and improvements
-- 📝 Documentation enhancements
-- 🎨 UI/UX improvements
-- 🌐 Translations and localization
-- ✨ New language features
-- 🧪 Test coverage
+- ðŸ› Bug fixes and improvements
+- ðŸ“ Documentation enhancements
+- ðŸŽ¨ UI/UX improvements
+- ðŸŒ Translations and localization
+- âœ¨ New language features
+- ðŸ§ª Test coverage
 
 ---
 
-## 📄 License
+## ðŸ“„ License
 
 This project is open source and available under the [MIT License](LICENSE).
 
