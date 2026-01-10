@@ -128,7 +128,8 @@ export default function FuzzyText({
       cancelled = true;
       cancelAnimationFrame(animationFrameId);
     };
-  }, [baseIntensity, color, enableHover, font, fps, fuzzRange, gradientEnd, gradientMiddle, hoverIntensity, text, useGradient]);
+    // font is an inline object on callers; depend on its fields so renders don't restart the effect
+  }, [baseIntensity, color, enableHover, font.fontSize, font.letterSpacing, font.fontWeight, font.fontFamily, fps, fuzzRange, gradientEnd, gradientMiddle, hoverIntensity, text, useGradient]);
 
   return (
     <span

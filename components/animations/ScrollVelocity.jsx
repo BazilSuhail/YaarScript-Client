@@ -28,23 +28,9 @@ function useElementWidth(ref) {
   return width;
 }
 
-export const ScrollVelocity = ({
-  scrollContainerRef,
-  texts = [],
-  velocity = 32,
-  className = '',
-  damping = 50,
-  stiffness = 400,
-  numCopies = 6,
-  velocityMapping = { input: [0, 1000], output: [0, 5] },
-  parallaxClassName,
-  scrollerClassName,
-  parallaxStyle,
-  scrollerStyle
-}) => {
   function VelocityText({
     children,
-    baseVelocity = velocity,
+    baseVelocity = 32,
     scrollContainerRef,
     className = '',
     damping,
@@ -119,6 +105,20 @@ export const ScrollVelocity = ({
     );
   }
 
+export const ScrollVelocity = ({
+  scrollContainerRef,
+  texts = [],
+  velocity = 32,
+  className = '',
+  damping = 50,
+  stiffness = 400,
+  numCopies = 6,
+  velocityMapping = { input: [0, 1000], output: [0, 5] },
+  parallaxClassName,
+  scrollerClassName,
+  parallaxStyle,
+  scrollerStyle
+}) => {
   return (
     <section>
       {texts.map((text, index) => (

@@ -5,11 +5,12 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { RiRocket2Line } from "react-icons/ri";
 import MetaBalls from "../animations/MetaBalls";
+import { CtaRocket } from "@/components/home-page/HomeSvgs";
 
 const CTASection = () => {
   return (
-    <section className="relative z-10 py-20 px-6 pointer-events-none">
-      <div className="max-w-6xl mx-auto pointer-events-auto">
+    <section className="section relative z-10 pointer-events-none">
+      <div className="container-x pointer-events-auto">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -17,7 +18,7 @@ const CTASection = () => {
           viewport={{ once: true }}
           className="relative overflow-hidden rounded-[3rem] backdrop-blur-xs bg-sky-900/10 p-1"
         >
-          <div className="relative bg-transparent rounded-[2.8rem] px-12 py-30 text-center overflow-hidden">
+          <div className="relative bg-transparent rounded-[2.8rem] px-6 py-20 md:px-12 md:py-28 text-center overflow-hidden">
             
             {/* MetaBalls Background - Absolute positioning */}
             <div className="absolute inset-0 pointer-events-auto z-0">
@@ -45,31 +46,19 @@ const CTASection = () => {
             />
 
             <div className="relative z-10 pointer-events-none">
-              <h2 className="text-5xl md:text-6xl pb-4 font-black text-transparent bg-clip-text bg-linear-to-br from-sky-900 via-sky-400 to-sky-700 animate-gradient-cta bg-size-[200%_auto] mb-6">
+              <CtaRocket />
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl leading-tight pb-2 font-bold tracking-tight text-transparent bg-clip-text bg-linear-to-br from-sky-900 via-sky-400 to-sky-700 animate-gradient bg-size-[200%_auto] mb-6">
                 Start Exploring
               </h2>
-              
-              <style jsx>{`
-                @keyframes gradient-cta {
-                  0%, 100% {
-                    background-position: 0% 50%;
-                  }
-                  50% {
-                    background-position: 100% 50%;
-                  }
-                }
-                .animate-gradient-cta {
-                  animation: gradient-cta 2s ease infinite;
-                }
-              `}</style>
-              <p className="text-xl text-white/90 mb-10 max-w-2xl mx-auto">
+
+              <p className="text-base sm:text-lg text-white/90 mb-10 max-w-2xl mx-auto">
                 Try YaarScript in your browser - No installation required
               </p>
               <Link
                 href="/editor"
-                className="inline-flex items-center justify-center space-x-3 px-8 py-3 bg-white hover:bg-slate-50 text-sky-600 font-bold rounded-xl shadow-2xl transition-all hover:scale-105 pointer-events-auto"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white hover:bg-slate-50 text-sky-600 font-bold rounded-lg shadow-2xl transition-all hover:scale-105 pointer-events-auto"
               >
-                <span className="text-md">Launch Playground</span>
+                <span className="text-base">Launch Playground</span>
                 <RiRocket2Line className="w-6 h-6" />
               </Link>
             </div>

@@ -1,7 +1,26 @@
 {
   "name": "YaarScript",
+  "alternateName": [
+    "yaarscipt",
+    "YaarScipt",
+    "Yaar Script"
+  ],
   "url": "https://yaarscript.bazilsuhail.dev",
-  "description": "A modern programming language that brings Urdu slang to software development, built with Rust and compiled to WebAssembly.",
+  "title": "YaarScript – Urdu Programming Language by Bazil Suhail",
+  "description": "YaarScript is an Urdu programming language by Bazil Suhail. Write code in Urdu slang in a browser playground, built with Rust and WebAssembly.",
+  "keywords": [
+    "Bazil Suhail",
+    "YaarScript",
+    "yaarscipt",
+    "YaarScipt",
+    "Urdu programming language",
+    "Urdu coding",
+    "Roman Urdu programming",
+    "Urdu slang programming language",
+    "Rust programming language",
+    "WebAssembly compiler",
+    "online code editor"
+  ],
   "logo": "/yaar-script.webp",
   "locale": "en",
   "language": "en",
@@ -26,7 +45,7 @@
   },
   "defaultOgImage": {
     "url": "/yaar-script.webp",
-    "width": 1200,
-    "height": 630
+    "width": 501,
+    "height": 501
   }
 }

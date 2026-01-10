@@ -16,7 +16,7 @@ import CodeBlock from "./CodeBlock";
                         </p>
                     </div>
 
-                    <h3>🎯 Design Philosophy</h3>
+                    <h3>Design Philosophy</h3>
                     <div className="grid gap-4 sm:grid-cols-2 my-6">
                         <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-5">
                             <h4 className="text-lg font-bold text-sky-400 mb-2">Cultural Accessibility</h4>
@@ -36,14 +36,14 @@ import CodeBlock from "./CodeBlock";
                         </div>
                     </div>
 
-                    <h3>✨ Key Features</h3>
+                    <h3>Key Features</h3>
                     <ul>
                         <li><strong>Exponentiation Power</strong> - Native support for the <code>**</code> operator with high binding precedence (Level 9)</li>
                         <li><strong>System Intrinsics</strong> - First-class support for <code>suno()</code> (input), <code>waqt()</code> (time), and <code>ittifaq()</code> (randomness)</li>
                         <li><strong>Standard Library</strong> - Built-in functions for console I/O, system time, and mathematical operations</li>
                     </ul>
 
-                    <h3>🏗️ Compiler Architecture</h3>
+                    <h3>Compiler Architecture</h3>
                     <p>YaarScript features a sophisticated multi-stage compilation pipeline:</p>
                     <ol>
                         <li><strong>Lexical Analysis (Scanner)</strong> - Tokenizes source code with full Unicode support, handling Urdu keywords and special characters</li>
@@ -54,7 +54,7 @@ import CodeBlock from "./CodeBlock";
                         <li><strong>Execution Engine</strong> - High-performance virtual machine executes optimized TAC with runtime type safety</li>
                     </ol>
 
-                    <h3>🎓 Who is YaarScript For?</h3>
+                    <h3>Who is YaarScript For?</h3>
                     <div className="bg-slate-800/30 border-l-4 border-sky-500 rounded-r-xl p-6 my-6">
                         <ul className="space-y-3">
                             <li><strong>Students & Beginners</strong> - Learn programming concepts in a linguistically familiar environment</li>
@@ -65,7 +65,7 @@ import CodeBlock from "./CodeBlock";
                         </ul>
                     </div>
 
-                    <h3>🚀 Quick Example</h3>
+                    <h3>Quick Example</h3>
                     <p>Here's a taste of YaarScript's intuitive syntax:</p>
                     <CodeBlock code={`// Your first YaarScript program
 yaar {
@@ -91,7 +91,7 @@ yaar {
     }
 }`} />
 
-                    <h3>📚 What You'll Learn</h3>
+                    <h3>What You'll Learn</h3>
                     <p>This documentation covers everything you need to master YaarScript:</p>
                     <ul>
                         <li>Complete language syntax and semantics</li>
@@ -103,7 +103,7 @@ yaar {
                     </ul>
 
                     <div className="bg-gradient-to-br from-amber-900/20 to-orange-900/20 border border-amber-700/50 rounded-xl p-6 mt-8">
-                        <h4 className="text-lg font-bold text-amber-400 mb-3">💡 Pro Tip</h4>
+                        <h4 className="text-lg font-bold text-amber-400 mb-3">Pro Tip</h4>
                         <p className="text-slate-300">
                             Start with the <strong>Quick Start</strong> section to write your first program, then explore <strong>Variables & Types</strong> to understand the type system. Use the online playground to experiment as you learn!
                         </p>

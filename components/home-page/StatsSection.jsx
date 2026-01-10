@@ -59,39 +59,27 @@ const StatsSection = () => {
   const y = useTransform(smoothProgress, [0, 0.2, 0.8, 1], [100, 0, 0, -100]);
 
   return (
-    <section ref={containerRef} className="relative max-w-6xl mx-auto z-10 py-10 px-6">
+    <section ref={containerRef} className="section relative z-10">
+     <div className="container-x">
       {/* Scroll animation ONLY on the heading */}
-      <motion.div style={{ opacity, scale, y }} className="text-center mb-16">
-        <h2 className={`text-3xl sm:text-4xl md:text-5xl lg:text-7xl pb-2 font-black text-transparent bg-clip-text bg-linear-to-r from-white via-sky-600 to-sky-800 animate-gradient bg-size-[200%_auto] mb-4 ${poppins.className}`}>
+      <motion.div style={{ opacity, scale, y }} className="text-center mb-12">
+        <h2 className={`text-3xl sm:text-4xl lg:text-5xl leading-tight pb-2 font-bold tracking-tight text-transparent bg-clip-text bg-linear-to-r from-white via-sky-600 to-sky-800 animate-gradient bg-size-[200%_auto] mb-4 ${poppins.className}`}>
           Built for Programming
         </h2>
-        
-        <style jsx>{`
-          @keyframes gradient {
-            0%, 100% {
-              background-position: 0% 50%;
-            }
-            50% {
-              background-position: 100% 50%;
-            }
-          }
-          .animate-gradient {
-            animation: gradient 2s ease infinite;
-          }
-        `}</style>
-        <p className={`text-base sm:text-lg md:text-xl text-slate-200 font-normal ${poppins.className}`}>
+
+        <p className={`text-base sm:text-lg text-slate-300 font-normal ${poppins.className}`}>
           Your gateway to coding with Urdu keywords
         </p>
       </motion.div>
 
       {/* Static grid as requested */}
-      <article className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-20">
+      <article className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
         {stats.map((stat) => (
           <div
             key={stat.title}
-            className={`col-span-1 ${stat.span} ${stat.rowSpan} bg-slate-800/30 backdrop-blur-sm rounded-3xl p-6 md:p-10 border border-slate-700/50 hover:border-sky-500/50 transition-all`}
+            className={`card col-span-1 ${stat.span} ${stat.rowSpan}`}
           >
-            <div className={`text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-7xl font-bold text-transparent bg-clip-text bg-linear-to-r from-sky-500 to-sky-700 mb-3 md:mb-4 ${poppins.className}`}>
+            <div className={`text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-transparent bg-clip-text bg-linear-to-r from-sky-500 to-sky-700 mb-3 md:mb-4 ${poppins.className}`}>
               {stat.value}
             </div>
             <h3 className={`text-lg sm:text-xl md:text-2xl font-medium text-slate-50 mb-2 ${poppins.className}`}>
@@ -103,6 +91,7 @@ const StatsSection = () => {
           </div>
         ))}
       </article>
+     </div>
     </section>
   );
 };

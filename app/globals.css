@@ -5,6 +5,48 @@
 @theme {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui;
+  --font-code: var(--font-jetbrains), ui-monospace, monospace;
+  --animate-gradient: gradient 8s ease infinite;
+  @keyframes gradient {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+}
+
+@layer components {
+  .section {
+    @apply py-20 md:py-28 px-6;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-6xl;
+  }
+  .caption {
+    @apply text-xs font-medium uppercase tracking-wider text-slate-500;
+  }
+  .card {
+    @apply rounded-2xl border border-slate-800 bg-slate-900/60 p-6 md:p-8 transition hover:border-sky-500/40 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-sky-400 focus-visible:outline-offset-2;
+  }
+  .code-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-slate-700) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 html {

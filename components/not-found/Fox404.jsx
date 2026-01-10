@@ -18,8 +18,15 @@ export default function Fox404() {
   const [focused, setFocused] = useState(false);
   const [blink, setBlink] = useState(false);
   const [poke, setPoke] = useState(false);
-  const [bubble, setBubble] = useState(null);
+  const [bubbleIndex, setBubbleIndex] = useState(null);
+  const bubble = bubbleIndex === null ? null : BUBBLES[bubbleIndex];
   const timers = useRef([]);
+
+  // The speech bubble appears after 3 seconds and stays until the fox is pressed.
+  useEffect(() => {
+    timers.current = [setTimeout(() => setBubbleIndex(0), 3000)];
+    return () => timers.current.forEach(clearTimeout);
+  }, []);
 
   // Blink every few seconds. Randomized timing lives in the effect, never in markup.
   useEffect(() => {
@@ -37,14 +44,12 @@ export default function Fox404() {
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
+  // Each press moves the bubble to the next line and keeps it visible.
   const pokeFox = () => {
-    setBubble(BUBBLES[Math.floor(Math.random() * BUBBLES.length)]);
+    setBubbleIndex((index) => ((index ?? -1) + 1) % BUBBLES.length);
     setPoke(true);
     timers.current.forEach(clearTimeout);
-    timers.current = [
-      setTimeout(() => setPoke(false), 750),
-      setTimeout(() => setBubble(null), 3600),
-    ];
+    timers.current = [setTimeout(() => setPoke(false), 750)];
   };
 
   const handleKeyDown = (event) => {
@@ -108,18 +113,21 @@ export default function Fox404() {
     <div className="relative w-full">
       <AnimatePresence>
         {bubble && (
-          <div className="pointer-events-none absolute inset-x-0 -top-[13%] z-20 flex justify-center">
+          <div
+            className="pointer-events-none absolute z-20"
+            style={{ left: "48%", top: "10%", transform: "translate(calc(-100% - 0.75rem), -50%)" }}
+          >
             <motion.div
               initial={{ opacity: 0, y: 10, scale: 0.85 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -6, scale: 0.92 }}
               transition={{ type: "spring", stiffness: 320, damping: 20 }}
-              className="relative max-w-[15rem] rounded-2xl rounded-bl-sm border border-sky-400/50 bg-slate-900/95 px-4 py-2.5 text-center font-mono text-[11px] font-medium text-sky-200 shadow-xl shadow-sky-500/20 backdrop-blur-md sm:max-w-[18rem] sm:text-sm"
+              className="relative max-w-[10rem] rounded-2xl rounded-br-sm border border-sky-400/50 bg-slate-900/95 px-3 py-2 text-center font-mono text-xs font-medium text-sky-200 shadow-xl shadow-sky-500/20 backdrop-blur-md sm:max-w-[13rem]"
             >
               {bubble}
               <span
                 aria-hidden="true"
-                className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-r border-b border-sky-400/50 bg-slate-900/95"
+                className="absolute -right-1.5 top-1/2 h-3 w-3 -translate-y-1/2 rotate-45 border-r border-t border-sky-400/50 bg-slate-900/95"
               />
             </motion.div>
           </div>
@@ -127,9 +135,11 @@ export default function Fox404() {
       </AnimatePresence>
 
       <svg
-        viewBox="0 0 760 460"
+        viewBox="0 -60 760 520"
+        role="img"
         className="h-auto w-full overflow-visible drop-shadow-[0_0_32px_rgba(56,189,248,0.18)]"
       >
+        <title>Sad fox sitting on a 404</title>
         <defs>
           <linearGradient id="nfDigit" x1="0" y1="0" x2="0.35" y2="1">
             <stop offset="0%" stopColor="#bae6fd" />
@@ -156,6 +166,16 @@ export default function Fox404() {
             <stop offset="100%" stopColor="#075985" />
           </linearGradient>
         </defs>
+
+        {/* Backdrop: concentric arcs, plus marks, ground dune and shadow */}
+        <g aria-hidden="true" fill="none" stroke="#7dd3fc" strokeWidth="2" opacity="0.15">
+          <circle cx="380" cy="250" r="300" strokeDasharray="4 10" />
+          <circle cx="380" cy="250" r="340" />
+          <circle cx="380" cy="250" r="390" strokeDasharray="2 14" />
+          <path d="M60 60 v16 M52 68 h16 M700 40 v16 M692 48 h16 M24 330 v16 M16 338 h16 M736 360 v16 M728 368 h16" strokeLinecap="round" />
+          <path d="M-20 440 C 140 410 260 436 380 424 C 500 412 620 438 780 420" />
+        </g>
+        <ellipse cx="380" cy="430" rx="300" ry="16" fill="#020617" opacity="0.4" aria-hidden="true" />
 
         {/* Ambient halo behind the lockup */}
         <ellipse cx="380" cy="250" rx="260" ry="215" fill="url(#nfHalo)" aria-hidden="true" />
@@ -192,7 +212,7 @@ export default function Fox404() {
         </g>
 
         {/* Fox perched on the zero */}
-        <g transform="translate(380 104)">
+        <g transform="translate(380 -38) scale(1.3)">
           <motion.g
             animate={breathing}
             transition={breathingTransition}

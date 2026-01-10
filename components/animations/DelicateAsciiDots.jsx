@@ -1,266 +1,456 @@
 'use client';
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect, useRef } from 'react';
+
+// Inline Web Worker code for OffscreenCanvas rendering
+const WORKER_SOURCE = `
+  // Ordered Braille density ramp (sparse -> dense) for smoother wave gradients
+  const CHARS = '⠁⠂⠄⠈⠐⠠⡀⢀⠃⠅⠘⠨⠊⠋⠌⠍⠎⠏⠑⠒⠓⠔⠕⠖⠗⠙⠚⠛⠜⠝⠞⠟⠡⠢⠣⠤⠥⠦⠧⠩⠪⠫⠬⠭⠮⠯⠱⠲⠳⠴⠵⠶⠷⠹⠺⠻⠼⠽⠾⠿⡁⡂⡃⡄⡅⡆⡇⡉⡊⡋⡌⡍⡎⡏⡑⡒⡓⡔⡕⡖⡗⡙⡚⡛⡜⡝⡞⡟⡡⡢⡣⡤⡥⡦⡧⡩⡪⡫⡬⡭⡮⡯⡱⡲⡳⡴⡵⡶⡷⡹⡺⡻⡼⡽⡾⡿⢁⢂⢃⢄⢅⢆⢇⢉⢊⢋⢌⢍⢎⢏⢑⢒⢓⢔⢕⢖⢗⢙⢚⢛⢜⢝⢞⢟⢡⢢⢣⢤⢥⢦⢧⢩⢪⢫⢬⢭⢮⢯⢱⢲⢳⢴⢵⢶⢷⢹⢺⢻⢼⢽⢾⢿⣀⣁⣂⣃⣄⣅⣆⣇⣉⣊⣋⣌⣍⣎⣏⣑⣒⣓⣔⣕⣖⣗⣙⣚⣛⣜⣝⣞⣟⣡⣢⣣⣤⣥⣦⣧⣩⣪⣫⣬⣭⣮⣯⣱⣲⣳⣴⣵⣶⣷⣹⣺⣻⣼⣽⣾⣿';
+  const NUM_TIERS = 6; // Pre-baked opacity & color tiers
+
+  let canvas = null;
+  let ctx = null;
+  let atlas = null;
+  let atlasCellSize = 0;
+
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let isMobile = false;
+
+  let props = {
+    backgroundColor: '#000000',
+    textColor: '14, 165, 233',
+    accentColor: '186, 230, 253', // Bright highlight for wave crests
+    gridSize: 80,
+    removeWaveLine: true,
+    animationSpeed: 2.5,
+  };
+
+  let waves = [];
+  let clickWaves = [];
+  let mouse = { x: -9999, y: -9999, targetX: -9999, targetY: -9999, active: false };
+
+  let running = true;
+  let rafId = null;
+  let time = 0;
+  let lastFrameTime = performance.now();
+
+  function parseRGB(str) {
+    return str.split(',').map((n) => parseFloat(n.trim()) || 0);
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function initWaves() {
+    const g = props.gridSize;
+    waves = [];
+    for (let i = 0; i < 4; i++) {
+      waves.push({
+        x: g * (0.2 + Math.random() * 0.6),
+        y: g * (0.2 + Math.random() * 0.6),
+        frequency: 0.22 + Math.random() * 0.25,
+        amplitude: 0.55 + Math.random() * 0.45,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.55 + Math.random() * 0.45,
+      });
+    }
+  }
+
+  // Pre-render all Braille glyphs across 6 color/opacity tiers into a single sprite sheet
+  function buildAtlas() {
+    if (width === 0 || height === 0) return;
+    const currentGridSize = isMobile ? Math.min(props.gridSize, 40) : props.gridSize;
+    const cellW = width / currentGridSize;
+    const cellH = height / currentGridSize;
+    const fontSize = Math.max(8, Math.min(cellW, cellH) * 0.85);
+    atlasCellSize = Math.ceil(fontSize * 1.25 * dpr);
+
+    atlas = new OffscreenCanvas(CHARS.length * atlasCellSize, NUM_TIERS * atlasCellSize);
+    const aCtx = atlas.getContext('2d');
+    aCtx.font = (fontSize * dpr) + 'px monospace';
+    aCtx.textAlign = 'center';
+    aCtx.textBaseline = 'middle';
+
+    const baseRGB = parseRGB(props.textColor);
+    const accentRGB = parseRGB(props.accentColor);
+
+    for (let t = 0; t < NUM_TIERS; t++) {
+      const ratio = t / (NUM_TIERS - 1);
+      // Blend from base color to bright accent on high-energy peaks
+      const blend = Math.pow(ratio, 2.2);
+      const r = Math.round(lerp(baseRGB[0], accentRGB[0], blend));
+      const g = Math.round(lerp(baseRGB[1], accentRGB[1], blend));
+      const b = Math.round(lerp(baseRGB[2], accentRGB[2], blend));
+      const alpha = (0.25 + ratio * 0.75).toFixed(2);
+
+      aCtx.fillStyle = 'rgba(' + r + ',' + g + ',' + b + ',' + alpha + ')';
+      const cy = t * atlasCellSize + atlasCellSize * 0.5;
+
+      for (let i = 0; i < CHARS.length; i++) {
+        const cx = i * atlasCellSize + atlasCellSize * 0.5;
+        aCtx.fillText(CHARS[i], cx, cy);
+      }
+    }
+  }
+
+  function resize(newW, newH, newDpr) {
+    width = newW;
+    height = newH;
+    dpr = Math.min(newDpr || 1, 2); // Cap DPR at 2 for high-DPI performance
+    if (!canvas || width === 0 || height === 0) return;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildAtlas();
+  }
+
+  function drawFrame(now) {
+    rafId = null;
+    if (!ctx || !atlas || width === 0 || height === 0) return;
+
+    const dt = Math.min((now - lastFrameTime) / 1000, 0.05); // Cap delta to avoid jumps
+    lastFrameTime = now;
+    time += props.animationSpeed * dt;
+
+    // Smoothly interpolate mouse position for a fluid wake
+    if (mouse.active) {
+      mouse.x += (mouse.targetX - mouse.x) * 0.18;
+      mouse.y += (mouse.targetY - mouse.y) * 0.18;
+    }
+
+    // Clear background
+    ctx.fillStyle = props.backgroundColor;
+    ctx.fillRect(0, 0, width, height);
+
+    const currentGridSize = isMobile ? Math.min(props.gridSize, 40) : props.gridSize;
+    const cellW = width / currentGridSize;
+    const cellH = height / currentGridSize;
+    const drawSize = atlasCellSize / dpr;
+    const halfDraw = drawSize * 0.5;
+
+    const mouseGridX = mouse.x / cellW;
+    const mouseGridY = mouse.y / cellH;
+
+    // Prune expired click waves once per frame (not inside the 6400x loop)
+    const maxAge = 3500;
+    if (clickWaves.length > 0) {
+      clickWaves = clickWaves.filter((w) => now - w.time < maxAge);
+    }
+    const numClickWaves = clickWaves.length;
+    const numWaves = waves.length;
+    const charLenMinus1 = CHARS.length - 1;
+    const maxTier = NUM_TIERS - 1;
+
+    // Precompute click wave radii once per frame
+    const activeClicks = numClickWaves > 0
+      ? clickWaves.map((w) => {
+          const age = now - w.time;
+          const progress = age / maxAge;
+          return {
+            x: w.x,
+            y: w.y,
+            radius: progress * currentGridSize * 0.85,
+            width: currentGridSize * 0.16,
+            strength: (1 - progress) * w.intensity,
+          };
+        })
+      : null;
+
+    for (let y = 0; y < currentGridSize; y++) {
+      const py = y * cellH + cellH * 0.5 - halfDraw;
+      for (let x = 0; x < currentGridSize; x++) {
+        let totalWave = 0;
+
+        // Ambient waves
+        for (let i = 0; i < numWaves; i++) {
+          const w = waves[i];
+          const dx = x - w.x;
+          const dy = y - w.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq > 900) continue;
+          const dist = Math.sqrt(distSq);
+          totalWave +=
+            (Math.sin(dist * w.frequency - time * w.speed + w.phase) * w.amplitude) /
+            (1 + dist * 0.1);
+        }
+
+        // Mouse wave & proximity ripple
+        if (mouse.active) {
+          const mdx = x - mouseGridX;
+          const mdy = y - mouseGridY;
+          const mDistSq = mdx * mdx + mdy * mdy;
+          if (mDistSq < 625) {
+            const mDist = Math.sqrt(mDistSq);
+            totalWave +=
+              Math.sin(mDist * 0.35 - time * 2.2) / (1 + mDist * 0.12);
+            if (mDist < 10) {
+              totalWave += (1 - mDist * 0.1) * 0.85 * Math.sin(time * 3);
+            }
+          }
+        }
+
+        // Click shockwaves
+        if (activeClicks) {
+          for (let c = 0; c < numClickWaves; c++) {
+            const cw = activeClicks[c];
+            const cdx = x - cw.x;
+            const cdy = y - cw.y;
+            const cDist = Math.sqrt(cdx * cdx + cdy * cdy);
+            const diff = Math.abs(cDist - cw.radius);
+            if (diff < cw.width) {
+              const proximity = 1 - diff / cw.width;
+              totalWave += cw.strength * proximity * Math.sin((cDist - cw.radius) * 0.55);
+            }
+          }
+        }
+
+        if (totalWave > 0.15 || totalWave < -0.15) {
+          const normalized = Math.max(0, Math.min(1, (totalWave + 2) * 0.25));
+          const charIdx = (normalized * charLenMinus1) | 0;
+          const tierIdx = (normalized * maxTier) | 0;
+
+          // GPU-accelerated blit from pre-rendered atlas
+          ctx.drawImage(
+            atlas,
+            charIdx * atlasCellSize,
+            tierIdx * atlasCellSize,
+            atlasCellSize,
+            atlasCellSize,
+            x * cellW + cellW * 0.5 - halfDraw,
+            py,
+            drawSize,
+            drawSize
+          );
+        }
+      }
+    }
+
+    // Optional shockwave rings
+    if (!props.removeWaveLine && activeClicks) {
+      ctx.lineWidth = 1;
+      for (let c = 0; c < numClickWaves; c++) {
+        const cw = clickWaves[c];
+        const progress = (now - cw.time) / maxAge;
+        const radius = progress * Math.min(width, height) * 0.5;
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(' + props.accentColor + ',' + ((1 - progress) * 0.35) + ')';
+        ctx.arc(cw.x * cellW, cw.y * cellH, radius, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+
+    if (running) {
+      rafId = requestAnimationFrame(drawFrame);
+    }
+  }
+
+  function startLoop() {
+    if (running && rafId === null) {
+      lastFrameTime = performance.now();
+      rafId = requestAnimationFrame(drawFrame);
+    }
+  }
+
+  function stopLoop() {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  self.onmessage = (e) => {
+    const { type, payload } = e.data;
+    switch (type) {
+      case 'init':
+        canvas = payload.canvas;
+        ctx = canvas.getContext('2d', { alpha: false });
+        isMobile = payload.isMobile;
+        props = { ...props, ...payload.props };
+        initWaves();
+        resize(payload.width, payload.height, payload.dpr);
+        running = payload.running;
+        if (running) startLoop();
+        else drawFrame(performance.now());
+        break;
+
+      case 'resize':
+        resize(payload.width, payload.height, payload.dpr);
+        if (!running) drawFrame(performance.now());
+        break;
+
+      case 'props': {
+        const needsAtlas =
+          payload.textColor !== props.textColor ||
+          payload.accentColor !== props.accentColor ||
+          payload.gridSize !== props.gridSize;
+        const needsWaves = payload.gridSize !== props.gridSize;
+        props = { ...props, ...payload };
+        if (needsWaves) initWaves();
+        if (needsAtlas) buildAtlas();
+        if (!running) drawFrame(performance.now());
+        break;
+      }
+
+      case 'mouse':
+        mouse.targetX = payload.x;
+        mouse.targetY = payload.y;
+        if (!mouse.active) {
+          mouse.x = payload.x;
+          mouse.y = payload.y;
+          mouse.active = true;
+        }
+        break;
+
+      case 'mouseLeave':
+        mouse.active = false;
+        break;
+
+      case 'click': {
+        const currentGridSize = isMobile ? Math.min(props.gridSize, 40) : props.gridSize;
+        clickWaves.push({
+          x: (payload.x / width) * currentGridSize,
+          y: (payload.y / height) * currentGridSize,
+          time: performance.now(),
+          intensity: 2.2,
+        });
+        break;
+      }
+
+      case 'running':
+        running = payload;
+        if (running) startLoop();
+        else stopLoop();
+        break;
+    }
+  };
+`;
+
 const DelicateAsciiDots = ({
   backgroundColor = '#000000',
   textColor = '14, 165, 233',
+  accentColor = '186, 230, 253',
   gridSize = 80,
   removeWaveLine = true,
   animationSpeed = 2.5,
 }) => {
-  const canvasRef = useRef(null);
   const containerRef = useRef(null);
-  const mouseRef = useRef({ x: 0, y: 0, isDown: false });
-  const wavesRef = useRef([]);
-  const timeRef = useRef(0);
-  const animationFrameId = useRef(null);
-  const clickWaves = useRef([]);
-  const dimensionsRef = useRef({ width: 0, height: 0 });
-  const isMobileRef = useRef(false);
+  const workerRef = useRef(null);
 
-  // Determine if it's mobile to reduce workload
+  // Push prop updates to the worker without restarting it
   useEffect(() => {
-    isMobileRef.current = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+    workerRef.current?.postMessage({
+      type: 'props',
+      payload: { backgroundColor, textColor, accentColor, gridSize, removeWaveLine, animationSpeed },
+    });
+  }, [backgroundColor, textColor, accentColor, gridSize, removeWaveLine, animationSpeed]);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    // Create canvas imperatively so React StrictMode double-mount never conflicts with transferControlToOffscreen
+    const canvas = document.createElement('canvas');
+    canvas.className = 'block w-full h-full';
+    container.appendChild(canvas);
+
+    const blob = new Blob([WORKER_SOURCE], { type: 'application/javascript' });
+    const workerUrl = URL.createObjectURL(blob);
+    const worker = new Worker(workerUrl);
+    workerRef.current = worker;
+
+    const offscreen = canvas.transferControlToOffscreen();
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
       navigator.userAgent
     );
-  }, []);
-  const CHARS =
-    '⣧⣩⣪⣫⣬⣭⣮⣯⣱⣲⣳⣴⣵⣶⣷⣹⣺⣻⣼⣽⣾⣿⣧⣩⣪⣫⣬⣭⣮⣯⣱⣲⣳⣴⣵⣶⣷⣹⣺⣻⣼⣽⣾⣿⣧⣩⣪⣫⣬⣭⣮⣯⣱⣲⣳⣴⣵⣶⣷⣹⣺⣻⣼⣽⣾⣿⣧⣩⣪⣫⣬⣭⣮⣯⣱⣲⣳⣴⣵⣶⣷⣹⣺⣻⣼⣽⣾⣿⣧⣩⣪⣫⣬⣭⣮⣯⣱⣲⣳⣴⣵⣶⣷⣹⣺⣻⣼⣽⣾⣿⣧⣩⣪⣫⣬⣭⣮⣯⣱⣲⣳⣴⣵⣶⣷⣹⣺⣻⣼⣽⣾⣿⠁⠂⠄⠈⠐⠠⡀⢀⠃⠅⠘⠨⠊⠋⠌⠍⠎⠏⠑⠒⠓⠔⠕⠖⠗⠙⠚⠛⠜⠝⠞⠟⠡⠢⠣⠤⠥⠦⠧⠩⠪⠫⠬⠭⠮⠯⠱⠲⠳⠴⠵⠶⠷⠹⠺⠻⠼⠽⠾⠿⡁⡂⡃⡄⡅⡆⡇⡉⡊⡋⡌⡍⡎⡏⡑⡒⡓⡔⡕⡖⡗⡙⡚⡛⡜⡝⡞⡟⡡⡢⡣⡤⡥⡦⡧⡩⡪⡫⡬⡭⡮⡯⡱⡲⡳⡴⡵⡶⡷⡹⡺⡻⡼⡽⡾⡿⢁⢂⢃⢄⢅⢆⢇⢉⢊⢋⢌⢍⢎⢏⢑⢒⢓⢔⢕⢖⢗⢙⢚⢛⢜⢝⢞⢟⢡⢢⢣⢤⢥⢦⢧⢩⢪⢫⢬⢭⢮⢯⢱⢲⢳⢴⢵⢶⢷⢹⢺⢻⢼⢽⢾⢿⣀⣁⣂⣃⣄⣅⣆⣇⣉⣊⣋⣌⣍⣎⣏⣑⣒⣓⣔⣕⣖⣗⣙⣚⣛⣜⣝⣞⣟⣡⣢⣣⣤⣥⣦⣧⣩⣪⣫⣬⣭⣮⣯⣱⣲⣳⣴⣵⣶⣷⣹⣺⣻⣼⣽⣾⣿';
-  const resizeCanvas = useCallback(() => {
-    const canvas = canvasRef.current;
-    const container = containerRef.current;
-    if (!canvas || !container) return;
-    const containerRect = container.getBoundingClientRect();
-    const width = containerRect.width;
-    const height = containerRect.height;
-    dimensionsRef.current = { width, height };
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    canvas.style.width = width + 'px';
-    canvas.style.height = height + 'px';
-    const ctx = canvas.getContext('2d');
-    if (ctx) {
-      ctx.scale(dpr, dpr);
-    }
-  }, []);
-  const handleMouseMove = useCallback((e) => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    mouseRef.current = {
-      x: x,
-      y: y,
-      isDown: mouseRef.current.isDown,
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let inView = true;
+
+    const getRunning = () => !reducedMotion && inView && !document.hidden;
+    const rect = container.getBoundingClientRect();
+
+    worker.postMessage(
+      {
+        type: 'init',
+        payload: {
+          canvas: offscreen,
+          width: rect.width,
+          height: rect.height,
+          dpr: window.devicePixelRatio || 1,
+          isMobile,
+          running: getRunning(),
+          props: { backgroundColor, textColor, accentColor, gridSize, removeWaveLine, animationSpeed },
+        },
+      },
+      [offscreen]
+    );
+
+    const syncRunning = () => {
+      worker.postMessage({ type: 'running', payload: getRunning() });
     };
-  }, []);
-  const handleMouseDown = useCallback(
-    (e) => {
-      mouseRef.current.isDown = true;
-      const canvas = canvasRef.current;
-      if (!canvas) return;
-      const rect = canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const { width, height } = dimensionsRef.current;
-      const cellWidth = width / gridSize;
-      const cellHeight = height / gridSize;
-      const gridX = x / cellWidth;
-      const gridY = y / cellHeight;
-      clickWaves.current.push({
-        x: gridX,
-        y: gridY,
-        time: Date.now(),
-        intensity: 2,
+
+    const resizeObserver = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      worker.postMessage({
+        type: 'resize',
+        payload: { width, height, dpr: window.devicePixelRatio || 1 },
       });
-      const now = Date.now();
-      clickWaves.current = clickWaves.current.filter(
-        (wave) => now - wave.time < 4000
-      );
-    },
-    [gridSize]
-  );
-  const handleMouseUp = useCallback(() => {
-    mouseRef.current.isDown = false;
-  }, []);
-  const getClickWaveInfluence = (x, y, currentTime) => {
-    let totalInfluence = 0;
-    clickWaves.current.forEach((wave) => {
-      const age = currentTime - wave.time;
-      const maxAge = 4000;
-      if (age < maxAge) {
-        const dx = x - wave.x;
-        const dy = y - wave.y;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-        const waveRadius = (age / maxAge) * gridSize * 0.8;
-        const waveWidth = gridSize * 0.15;
-        if (Math.abs(distance - waveRadius) < waveWidth) {
-          const waveStrength = (1 - age / maxAge) * wave.intensity;
-          const proximityToWave =
-            1 - Math.abs(distance - waveRadius) / waveWidth;
-          totalInfluence +=
-            waveStrength *
-            proximityToWave *
-            Math.sin((distance - waveRadius) * 0.5);
-        }
-      }
     });
-    return totalInfluence;
-  };
-  const animate = useCallback(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    const currentTime = Date.now();
-    timeRef.current += animationSpeed * 0.016;
-    const { width, height } = dimensionsRef.current;
-    if (width === 0 || height === 0) return;
+    resizeObserver.observe(container);
 
-    // Direct drawing to clear canvas
-    ctx.fillStyle = backgroundColor;
-    ctx.fillRect(0, 0, width, height);
+    const intersectionObserver = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncRunning();
+    });
+    intersectionObserver.observe(container);
 
-    // Dynamic grid size for performance
-    const currentGridSize = isMobileRef.current ? Math.min(gridSize, 40) : gridSize;
-    const cellWidth = width / currentGridSize;
-    const cellHeight = height / currentGridSize;
-    const fontSize = Math.min(cellWidth, cellHeight) * 0.8;
-
-    ctx.font = `${fontSize}px monospace`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-
-    const mouseGridX = mouseRef.current.x / cellWidth;
-    const mouseGridY = mouseRef.current.y / cellHeight;
-    const mouseWave = {
-      x: mouseGridX,
-      y: mouseGridY,
-      frequency: 0.3,
-      amplitude: 1,
-      phase: timeRef.current * 2,
-      speed: 1,
+    const handleMouseMove = (e) => {
+      const r = canvas.getBoundingClientRect();
+      worker.postMessage({
+        type: 'mouse',
+        payload: { x: e.clientX - r.left, y: e.clientY - r.top },
+      });
     };
 
-    const allWaves = wavesRef.current.concat([mouseWave]);
-
-    // Single pass drawing - NO nested arrays or double loops
-    for (let y = 0; y < currentGridSize; y++) {
-      for (let x = 0; x < currentGridSize; x++) {
-        let totalWave = 0;
-        
-        // Processing waves
-        for (let i = 0; i < allWaves.length; i++) {
-          const wave = allWaves[i];
-          const dx = x - wave.x;
-          const dy = y - wave.y;
-          const distSq = dx * dx + dy * dy;
-          if (distSq > 900) continue; // Early exit for far waves
-          
-          const dist = Math.sqrt(distSq);
-          const falloff = 1 / (1 + dist * 0.1);
-          totalWave += Math.sin(dist * wave.frequency - timeRef.current * wave.speed + wave.phase) * wave.amplitude * falloff;
-        }
-
-        const clickInfluence = getClickWaveInfluence(x, y, currentTime);
-        totalWave += clickInfluence;
-
-        const mouseDistSq = (x - mouseGridX) ** 2 + (y - mouseGridY) ** 2;
-        if (mouseDistSq < 100) {
-            const mouseDist = Math.sqrt(mouseDistSq);
-            totalWave += (1 - mouseDist / 10) * 0.8 * Math.sin(timeRef.current * 3);
-        }
-
-        if (Math.abs(totalWave) > 0.15) {
-          const normalizedWave = (totalWave + 2) / 4;
-          const charIndex = Math.min(
-            CHARS.length - 1,
-            Math.max(0, Math.floor(normalizedWave * (CHARS.length - 1)))
-          );
-          
-          const opacity = Math.min(0.8, Math.max(0.4, 0.4 + normalizedWave * 0.5));
-          const char = CHARS[charIndex] || CHARS[0];
-
-          ctx.fillStyle = `rgba(${textColor}, ${opacity})`;
-          ctx.fillText(
-            char,
-            x * cellWidth + cellWidth / 2,
-            y * cellHeight + cellHeight / 2
-          );
-        }
-      }
-    }
-
-    if (!removeWaveLine) {
-      clickWaves.current.forEach((wave) => {
-        const age = currentTime - wave.time;
-        if (age < 4000) {
-          const progress = age / 4000;
-          const radius = progress * Math.min(width, height) * 0.5;
-          ctx.beginPath();
-          ctx.strokeStyle = `rgba(${textColor}, ${(1 - progress) * 0.3 * wave.intensity})`;
-          ctx.lineWidth = 1;
-          ctx.arc(wave.x * cellWidth, wave.y * cellHeight, radius, 0, 2 * Math.PI);
-          ctx.stroke();
-        }
-      });
-    }
-    animationFrameId.current = requestAnimationFrame(animate);
-  }, [backgroundColor, textColor, gridSize, animationSpeed, removeWaveLine]);
-  useEffect(() => {
-    const waves = [];
-    const numWaves = 4;
-    for (let i = 0; i < numWaves; i++) {
-      waves.push({
-        x: gridSize * (0.25 + Math.random() * 0.5),
-        y: gridSize * (0.25 + Math.random() * 0.5),
-        frequency: 0.2 + Math.random() * 0.3,
-        amplitude: 0.5 + Math.random() * 0.5,
-        phase: Math.random() * Math.PI * 2,
-        speed: 0.5 + Math.random() * 0.5,
-      });
-    }
-    wavesRef.current = waves;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    resizeCanvas();
-    const handleResize = () => {
-      resizeCanvas();
+    const handleMouseLeave = () => {
+      worker.postMessage({ type: 'mouseLeave' });
     };
-    window.addEventListener('resize', handleResize);
-    canvas.addEventListener('mousemove', handleMouseMove);
-    canvas.addEventListener('mousedown', handleMouseDown);
-    canvas.addEventListener('mouseup', handleMouseUp);
-    animate();
+
+    const handleMouseDown = (e) => {
+      const r = canvas.getBoundingClientRect();
+      worker.postMessage({
+        type: 'click',
+        payload: { x: e.clientX - r.left, y: e.clientY - r.top },
+      });
+    };
+
+    document.addEventListener('visibilitychange', syncRunning);
+    canvas.addEventListener('mousemove', handleMouseMove, { passive: true });
+    canvas.addEventListener('mouseleave', handleMouseLeave, { passive: true });
+    canvas.addEventListener('mousedown', handleMouseDown, { passive: true });
+
     return () => {
-      window.removeEventListener('resize', handleResize);
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+      document.removeEventListener('visibilitychange', syncRunning);
       canvas.removeEventListener('mousemove', handleMouseMove);
+      canvas.removeEventListener('mouseleave', handleMouseLeave);
       canvas.removeEventListener('mousedown', handleMouseDown);
-      canvas.removeEventListener('mouseup', handleMouseUp);
-      if (animationFrameId.current) {
-        cancelAnimationFrame(animationFrameId.current);
-        animationFrameId.current = null;
-      }
-      timeRef.current = 0;
-      clickWaves.current = [];
-      wavesRef.current = [];
+      worker.terminate();
+      URL.revokeObjectURL(workerUrl);
+      workerRef.current = null;
+      canvas.remove();
     };
-  }, [
-    animate,
-    resizeCanvas,
-    handleMouseMove,
-    handleMouseDown,
-    handleMouseUp,
-    gridSize,
-  ]);
+  }, []);
+
   return (
     <div
       ref={containerRef}
       className="w-full h-full absolute top-[50%] left-[50%] translate-x-[-50%] translate-y-[-50%] overflow-hidden"
-      style={{ backgroundColor }}>
-      <canvas ref={canvasRef} className="block w-full h-full" />
-    </div>
+      style={{ backgroundColor }}
+    />
   );
 };
+
 export default DelicateAsciiDots;

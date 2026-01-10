@@ -3,6 +3,21 @@
 import React, { useState } from "react";
 import { RiFileCopyLine, RiCheckLine } from "react-icons/ri";
 
+const TOKEN_COLORS = [
+    "[&_.code-token-comment]:text-slate-500 [&_.code-token-comment]:italic",
+    "[&_.code-token-string]:text-amber-400",
+    "[&_.code-token-keyword]:text-sky-400 [&_.code-token-keyword]:font-semibold",
+    "[&_.code-token-type]:text-violet-400",
+    "[&_.code-token-builtin]:text-cyan-400",
+    "[&_.code-token-function]:text-green-400 [&_.code-token-function]:font-medium",
+    "[&_.code-token-boolean]:text-rose-400 [&_.code-token-boolean]:font-medium",
+    "[&_.code-token-number]:text-red-400",
+    "[&_.code-token-operator]:text-slate-400",
+    "[&_.code-token-command]:text-green-400 [&_.code-token-command]:font-semibold",
+    "[&_.code-token-flag]:text-violet-400",
+    "[&_.code-token-rule]:text-amber-400 [&_.code-token-rule]:font-semibold",
+].join(" ");
+
 const CodeBlock = ({ code, language = "yaarscript" }) => {
     const [copied, setCopied] = useState(false);
 
@@ -117,59 +132,28 @@ const CodeBlock = ({ code, language = "yaarscript" }) => {
     };
 
     return (
-        <>
-            <div className="relative group my-6  sm:mx-0 rounded-xl overflow-hidden border border-slate-800 bg-slate-900/50 backdrop-blur-sm">
-                <div className="flex items-center justify-between px-4 py-2 border-b border-slate-800 bg-slate-900/80">
-                    <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                        {language === "yaarscript" ? "YaarScript" : language}
-                    </span>
-                    <button
-                        onClick={copyCode}
-                        className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg transition-all"
-                        title="Copy code"
-                    >
-                        {copied ? <RiCheckLine className="w-4 h-4" /> : <RiFileCopyLine className="w-4 h-4" />}
-                    </button>
-                </div>
-                <pre className="text-slate-100 p-4 sm:p-6 overflow-x-auto text-xs sm:text-sm">
-                    <div 
-                        style={{ fontFamily: 'var(--font-jetbrains), "JetBrains Mono", monospace' }}
-                        dangerouslySetInnerHTML={{ __html: highlightCode(code) }}
-                    />
-                </pre>
+        <div className="relative group my-6 rounded-2xl overflow-hidden border border-slate-800 bg-slate-900/50 backdrop-blur-sm">
+            <div className="flex items-center justify-between px-4 py-2 border-b border-slate-800 bg-slate-900/80">
+                <span className="caption">
+                    {language === "yaarscript" ? "YaarScript" : language}
+                </span>
+                <button
+                    onClick={copyCode}
+                    aria-label={copied ? "Copied" : "Copy code"}
+                    className="inline-flex items-center gap-2 p-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-sky-400 focus-visible:outline-offset-2"
+                >
+                    {copied && <span className="text-xs">Copied</span>}
+                    {copied ? <RiCheckLine className="w-4 h-4" /> : <RiFileCopyLine className="w-4 h-4" />}
+                </button>
+                <span className="sr-only" aria-live="polite">{copied ? "Code copied" : ""}</span>
             </div>
-
-            <style jsx global>{`
-                /* Remove any background colors from tokens */
-                .code-token-comment,
-                .code-token-string,
-                .code-token-keyword,
-                .code-token-type,
-                .code-token-function,
-                .code-token-boolean,
-                .code-token-number,
-                .code-token-operator,
-                .code-token-command,
-                .code-token-flag,
-                .code-token-rule {
-                    background: transparent !important;
-                }
-
-                /* Dark mode code tokens */
-                .code-token-comment { color: #64748b; font-style: italic; }
-                .code-token-string { color: #fbbf24; }
-                .code-token-keyword { color: #38bdf8; font-weight: 600; }
-                .code-token-type { color: #a78bfa; }
-                .code-token-builtin { color: #22d3ee; }
-                .code-token-function { color: #4ade80; font-weight: 500; }
-                .code-token-boolean { color: #fb7185; font-weight: 500; }
-                .code-token-number { color: #f87171; }
-                .code-token-operator { color: #94a3b8; }
-                .code-token-command { color: #4ade80; font-weight: 600; }
-                .code-token-flag { color: #a78bfa; }
-                .code-token-rule { color: #fbbf24; font-weight: 600; }
-            `}</style>
-        </>
+            <pre className={`text-slate-100 text-sm leading-relaxed p-4 sm:p-5 overflow-x-auto code-scroll ${TOKEN_COLORS}`}>
+                <code
+                    className="font-code"
+                    dangerouslySetInnerHTML={{ __html: highlightCode(code) }}
+                />
+            </pre>
+        </div>
     );
 };
 

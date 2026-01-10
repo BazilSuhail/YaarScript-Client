@@ -3,8 +3,31 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "motion/react";
 
+const SAMPLE_CODE = `yaar {
+  bolo("Assalam-o-Alaikum!");
+
+  number counter = 0;
+  faisla is_active = sahi;
+
+  dohrao (number i = 1; i <= 3; i++) {
+    counter = counter + i;
+    bolo("Count: ", counter);
+  }
+}`;
+
 const CodePreview = () => {
   const [animationKey, setAnimationKey] = useState(0);
+  const [copyStatus, setCopyStatus] = useState("");
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(SAMPLE_CODE);
+      setCopyStatus("Copied");
+    } catch {
+      setCopyStatus("Copy failed");
+    }
+    setTimeout(() => setCopyStatus(""), 2000);
+  };
 
   // Trigger animation loop every cycle
   useEffect(() => {
@@ -32,7 +55,7 @@ const CodePreview = () => {
   const containerFloatVariants = {
     initial: { y: 0 },
     animate: {
-      y: [-8, 8, -8],
+      y: [-5, 5, -5],
       transition: {
         duration: 4,
         repeat: Infinity,
@@ -65,12 +88,12 @@ const CodePreview = () => {
   };
 
   return (
-    <section className="relative py-20 px-4 z-10">
+    <section className="section relative z-10">
       <motion.div
         variants={containerFloatVariants}
         initial="initial"
         animate="animate"
-        className="max-w-6xl mx-auto"
+        className="container-x"
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
@@ -79,10 +102,10 @@ const CodePreview = () => {
           className="relative group"
         >
           {/* Main terminal container matching previous components */}
-          <div className="relative bg-slate-800/30 backdrop-blur-md rounded-xl overflow-hidden border border-slate-700/50">
+          <div className="relative bg-slate-800/30 backdrop-blur-md rounded-2xl overflow-hidden border border-slate-700/50">
 
             {/* Terminal Header */}
-            <div className="relative bg-slate-800/50 backdrop-blur-md px-6 py-4 flex items-center justify-between border-b border-slate-700/50">
+            <div className="relative bg-slate-800/50 backdrop-blur-md px-4 py-3 flex items-center justify-between border-b border-slate-700/50">
               <div className="flex items-center space-x-3">
                 <div className="flex space-x-2">
                   <div className="w-3 h-3 rounded-full bg-red-500/80 hover:bg-red-400 transition-colors cursor-pointer"></div>
@@ -91,7 +114,7 @@ const CodePreview = () => {
                 </div>
                 <div className="hidden sm:flex items-center space-x-2 ml-4">
                   <div className="w-1.5 h-1.5 rounded-full bg-sky-400"></div>
-                  <span className="text-slate-400 text-xs font-medium tracking-widest">LIVE DEMO</span>
+                  <span className="caption !text-slate-400">Live demo</span>
                 </div>
               </div>
 
@@ -107,19 +130,24 @@ const CodePreview = () => {
             <div className="grid md:grid-cols-2">
               {/* Code Section */}
               <div className="relative border-r border-slate-700/50">
-                <div className="bg-slate-800/40 backdrop-blur-sm px-6 py-3 border-b border-slate-700/50 flex items-center justify-between">
+                <div className="bg-slate-800/40 backdrop-blur-sm px-4 py-3 border-b border-slate-700/50 flex items-center justify-between">
                   <div className="flex items-center space-x-2">
                     <svg className="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
                     </svg>
-                    <span className="text-slate-400 text-xs font-semibold tracking-wider uppercase">Code</span>
+                    <span className="caption !text-slate-400">Code</span>
                   </div>
-                  <button className="text-slate-500 hover:text-slate-300 transition-colors text-xs font-medium flex items-center space-x-1">
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className="text-slate-400 hover:text-slate-200 transition-colors text-xs font-medium flex items-center space-x-1 focus-visible:outline-2 focus-visible:outline-sky-400"
+                  >
                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                     </svg>
-                    <span>Copy</span>
+                    <span>{copyStatus === "Copied" ? "Copied" : "Copy"}</span>
                   </button>
+                  <span role="status" aria-live="polite" className="sr-only">{copyStatus}</span>
                 </div>
 
                 <div className="p-6 md:p-8 overflow-x-auto">
@@ -148,20 +176,20 @@ const CodePreview = () => {
 
               {/* Output Section */}
               <div className="relative bg-slate-900/20 backdrop-blur-sm">
-                <div className="bg-slate-800/40 backdrop-blur-sm px-6 py-3 border-b border-slate-700/50 flex items-center justify-between">
+                <div className="bg-slate-800/40 backdrop-blur-sm px-4 py-3 border-b border-slate-700/50 flex items-center justify-between">
                   <div className="flex items-center space-x-2">
                     <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    <span className="text-slate-400 text-xs font-semibold tracking-wider uppercase">Output</span>
+                    <span className="caption !text-slate-400">Output</span>
                   </div>
                   <div className="flex items-center space-x-2">
                     <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
-                    <span className="text-emerald-400 text-xs font-medium uppercase tracking-tighter">Running</span>
+                    <span className="text-emerald-400 text-xs font-medium uppercase tracking-wider">Running</span>
                   </div>
                 </div>
 
-                <div className="p-6 md:p-8 min-h-75">
+                <div className="p-6 md:p-8 md:min-h-75">
                   <pre className="text-left overflow-x-auto font-mono">
                     <code className="text-sm leading-7">
                       <motion.div

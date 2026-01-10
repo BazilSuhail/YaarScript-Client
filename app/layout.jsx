@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 
 const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["300", "400", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-outfit",
 });
 
@@ -29,15 +29,15 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata = {
   title: {
-    default: "YaarScript – The Urdu-Based Programming Language",
+    default: site.title,
     template: "%s | YaarScript"
   },
-  description: "A modern, professional programming language that brings the warmth of Urdu to software development. Built with Rust and WebAssembly.",
+  description: site.description,
   metadataBase: new URL(site.url),
-  applicationName: "YaarScript",
+  applicationName: site.name,
   category: "technology",
-  creator: "Bazil Suhail",
-  publisher: "YaarScript",
+  creator: site.author.name,
+  publisher: site.name,
   alternates: {
     canonical: "/",
   },
@@ -45,24 +45,22 @@ export const metadata = {
     index: true,
     follow: true,
   },
-  keywords: [
-    "YaarScript", "Urdu programming language", "Urdu coding", "Roman Urdu programming", "Rust programming language", "WebAssembly compiler", "browser code editor", "programming language for beginners"
-  ],
-  authors: [{ name: "Bazil Suhail" }],
+  keywords: site.keywords,
+  authors: [{ name: site.author.name, url: site.author.url }],
   openGraph: {
-    title: "YaarScript | Coding in Urdu",
-    description: "Experience the fusion of cultural heritage and modern tech. YaarScript is a high-performance language compiled to WebAssembly.",
+    title: site.title,
+    description: site.description,
     url: site.url,
-    siteName: "YaarScript",
-    images: [{ url: "/yaar-script.webp", width: 1200, height: 630 }],
+    siteName: site.name,
+    images: [{ url: site.logo, width: site.defaultOgImage.width, height: site.defaultOgImage.height, alt: "YaarScript, the Urdu programming language by Bazil Suhail" }],
     locale: "en_US",
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
-    title: "YaarScript | Coding in Urdu",
-    description: "A Rust-powered Urdu-slang programming language and browser playground.",
-    images: ["/yaar-script.webp"],
+    card: "summary",
+    title: site.title,
+    description: site.description,
+    images: [site.logo],
   },
 };
 
@@ -85,7 +83,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased selection:bg-sky-500/30`}
+        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased selection:bg-sky-500/30`}
       >
         <Script id="theme-script" strategy="beforeInteractive">
           {`
